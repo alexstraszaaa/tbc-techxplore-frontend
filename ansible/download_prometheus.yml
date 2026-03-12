@@ -1,0 +1,21 @@
+---
+- name: Download Prometheus
+  get_url:
+     url: "{{ prom_url }}"
+     dest: /home/ubuntu/prometheus.tar.gz
+
+- name: Download Grafana
+  get_url:
+     url: "{{ grafana_url }}"
+     dest: /home/ubuntu/grafana.tar.gz
+- name: Install Prometheus
+  unarchive:
+    src: /home/ubuntu/prometheus.tar.gz
+    dest: /home/ubuntu
+    remote_src: yes
+
+- name: Install Grafana
+  unarchive:
+    src: /home/ubuntu/grafana.tar.gz
+    dest: /home/ubuntu
+    remote_src: yes
