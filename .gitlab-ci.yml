@@ -19,4 +19,4 @@ docker_run:
   script:
     - docker stop techxplore-frontend
     - docker rm techxplore-frontend
-    - docker run -d -p 8080:80 --name techxplore-frontend alexstraszaa/techxplore-team14-frontend:latest
+    - docker run -d -p 4200:80 --name techxplore-frontend alexstraszaa/techxplore-team14-frontend:latest
