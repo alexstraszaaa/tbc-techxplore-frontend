@@ -1,15 +1,4 @@
 ---
-- name: Download Node exporter
-  get_url:
-      url:  "{{ node_url }}"
-      dest: /home/ubuntu/node_exporter.tar.gz
-
-- name: Install Node exporter
-  unarchive:
-    src: /home/ubuntu/node_exporter.tar.gz
-    dest: /home/ubuntu
-    remote_src: yes
-
 - name: Create Node service
   template:
     src: node_service.j2
@@ -18,13 +7,19 @@
 
 - name: Create user
   user:
-    name: node_exporter
+    name:
+    - node_exporter
+    - prometheus
+    - alertmanager
     state: present
     shell: /bin/false
 
 - name: Create Group
   group:
-    name: node_exporter
+    name:
+    - node_exporter
+    - prometheus
+    - alertmanager
     state: present
     system: yes
 
