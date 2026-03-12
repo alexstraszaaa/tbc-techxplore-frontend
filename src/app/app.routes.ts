@@ -1,11 +1,11 @@
 import { Routes } from '@angular/router';
-import { declarationRoutes } from './features/declaration/declaration.routes';
+import { accountRoutes } from './features/accounts/accounts.routes';
 
 export const routes: Routes = [
     {
         path: '',
-        redirectTo: 'declaration',
+        redirectTo: 'accounts',
         pathMatch: 'full'
     },
-    ...declarationRoutes
+    ...accountRoutes
 ];

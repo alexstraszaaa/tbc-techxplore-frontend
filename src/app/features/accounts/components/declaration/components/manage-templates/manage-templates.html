@@ -1,0 +1,104 @@
+<div class="template-management">
+  <!-- Header -->
+  <div class="header">
+    <button
+      pButton
+      type="button"
+      label="Back to Dashboard"
+      icon="pi pi-arrow-left"
+      class="p-button-text back-button"
+      (click)="onBackToDashboard()"
+    ></button>
+  </div>
+
+  <!-- Title Section -->
+  <div class="title-section">
+    <div class="title-content">
+      <h1>Template Management</h1>
+      <p class="subtitle">Manage your saved declaration templates and recurring declarations</p>
+    </div>
+    <button
+      pButton
+      type="button"
+      label="New Template"
+      icon="pi pi-plus"
+      class="p-button-success new-template-btn"
+      (click)="onNewTemplate()"
+    ></button>
+  </div>
+
+  <!-- Stats Cards -->
+  <div class="stats-grid">
+    <div class="stat-card" *ngFor="let stat of stats">
+      <div class="stat-icon" [style.background-color]="stat.color">
+        <i [class]="stat.icon"></i>
+      </div>
+      <div class="stat-content">
+        <div class="stat-value">{{ stat.value }}</div>
+        <div class="stat-label">{{ stat.label }}</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Templates List -->
+  <div class="templates-list">
+    <p-card *ngFor="let template of templates" class="template-card">
+      <div class="template-header">
+        <div class="template-info">
+          <h3>{{ template.name }}</h3>
+          <div class="template-badges">
+            <span class="badge recurring" *ngIf="template.recurring">
+              <i class="pi pi-refresh"></i> Recurring
+            </span>
+            <span class="badge" [class.active]="template.active" [class.paused]="!template.active">
+              {{ template.active ? 'Active' : 'Paused' }}
+            </span>
+          </div>
+        </div>
+        <div class="template-actions">
+          <button
+            pButton
+            type="button"
+            label="Use Template"
+            class="p-button-outlined p-button-sm"
+            (click)="onUseTemplate(template)"
+          ></button>
+          <button
+            *ngIf="template.active"
+            pButton
+            type="button"
+            label="Pause"
+            icon="pi pi-pause"
+            class="p-button-outlined p-button-warning p-button-sm"
+            (click)="onPauseTemplate(template)"
+          ></button>
+          <button
+            *ngIf="!template.active"
+            pButton
+            type="button"
+            label="Activate"
+            icon="pi pi-play"
+            class="p-button-outlined p-button-success p-button-sm"
+            (click)="onActivateTemplate(template)"
+          ></button>
+          <button
+            *ngIf="template.active"
+            pButton
+            type="button"
+            icon="pi pi-pencil"
+            class="p-button-outlined p-button-sm icon-only"
+            (click)="onEditTemplate(template)"
+          ></button>
+          <button
+            *ngIf="template.active"
+            pButton
+            type="button"
+            icon="pi pi-trash"
+            class="p-button-outlined p-button-danger p-button-sm icon-only"
+            (click)="onDeleteTemplate(template)"
+          ></button>
+        </div>
+      </div>
+    </p-card>
+  </div>
+</div>
