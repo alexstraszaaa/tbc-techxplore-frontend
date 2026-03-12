@@ -1,49 +1,9 @@
 stages:
   - build
-  - test
 
-
-variables:
-  OWNER_NAME: Alexstrasza
-  CICD_VERSION: v1.0
-  LOG_FILE_NAME: $CI_COMMIT_BRANCH-$CI_COMMIT_SHORT_SHA.txt
-
-image: alpine
-
-default:
-  artifacts:
-    paths:
-      - build/
-      - $LOG_FILE_NAME
-
-
-create_file:
+build-job:
   stage: build
+  script:
+    - echo "Hello, world!"
   tags:
-   - dockerexecutor
-  script:
-    - echo "Building"
-    - echo "Building...." >> $LOG_FILE_NAME
-    - mkdir build
-
-
-test_file:
-  stage: test
-  tags: 
-   - dockerexecutor
-  script:
-    - test -f build/file.txt
-    - echo "Test complete"
-    - echo "Tested" >> $LOG_FILE_NAME
-
-
-test_file2:
-  stage: test
-  needs: [test_file]
-  script:
-    - echo "Final Test"
-    - echo "Test Done" >> $LOG_FILE_NAME
-
-
-
-    - touch build/file.txt
+    - executor
