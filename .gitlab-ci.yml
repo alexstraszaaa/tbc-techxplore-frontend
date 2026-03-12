@@ -17,6 +17,10 @@ docker_run:
   tags:
     - exec
   script:
-    - docker stop techxplore-frontend
-    - docker rm techxplore-frontend
-    - docker run -d -p 4200:80 --name techxplore-frontend alexstraszaa/techxplore-team14-frontend:latest
+    - ssh -i /path/to/your/private_key -o StrictHostKeyChecking=no ubuntu@$REMOTE_HOST "
+        docker login -u '$DOCKER_USER' -p '$DOCKER_PASSWORD' &&
+        docker pull alexstraszaa/techxplore-team14-frontend:latest &&
+        docker stop techxplore-frontend || true &&
+        docker rm techxplore-frontend || true &&
+        docker run -d -p 80:80 --name techxplore-frontend alexstraszaa/techxplore-team14-frontend:latest
+      "
