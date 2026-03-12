@@ -19,6 +19,8 @@ default:
 
 create_file:
   stage: build
+  tags:
+   - dockerexecutor
   script:
     - echo "Building"
     - echo "Building...." >> $LOG_FILE_NAME
@@ -27,6 +29,8 @@ create_file:
 
 test_file:
   stage: test
+  tags: 
+   - dockerexecutor
   script:
     - test -f build/file.txt
     - echo "Test complete"
