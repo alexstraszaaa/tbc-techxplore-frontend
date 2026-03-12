@@ -1,0 +1,13 @@
+stages:
+  - docker_build_push
+
+docker_build_push:
+  stage: docker_build_push
+  tags:
+    - exec
+
+  script:
+    - docker build -t alexstraszaa/techxplore-team14-frontend .
+    - docker push alexstraszaa/techxplore-team14-frontend:latest
+
+
