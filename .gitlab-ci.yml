@@ -1,5 +1,6 @@
 stages:
   - docker_build_push
+  - docker_run
 
 docker_build_push:
   stage: docker_build_push
@@ -11,4 +12,9 @@ docker_build_push:
     - docker build -t alexstraszaa/techxplore-team14-frontend .
     - docker push alexstraszaa/techxplore-team14-frontend:latest
 
-
+docker_run:
+  stage: docker_run
+  tags:
+    - exec
+  script:
+    - docker run -d -p 8080:80 --name techxplore-frontend alexstraszaa/techxplore-team14-frontend:latest
