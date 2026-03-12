@@ -1,5 +1,6 @@
 stages:
   - build
+  - stage2
 
 build-job:
   stage: build
@@ -9,7 +10,7 @@ build-job:
     - executor
 
 uild-job:
-  stage: build
+  stage: stage2
   script:
     - echo "Hello, 1111!"
   tags:
