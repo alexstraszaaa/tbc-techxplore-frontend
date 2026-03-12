@@ -7,7 +7,7 @@ docker_build_push:
     - exec
 
   script:
-    - echo "$DOCKER_PASSWORD" | docker login -u "$DOCKER_USER" --password-stdin
+    - echo "$DOCKER_PASSWORD" | docker login -u "alexstraszaa" --password-stdin
     - docker build -t alexstraszaa/techxplore-team14-frontend .
     - docker push alexstraszaa/techxplore-team14-frontend:latest
 
