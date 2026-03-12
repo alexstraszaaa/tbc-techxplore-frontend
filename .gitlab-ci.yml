@@ -7,3 +7,9 @@ build-job:
     - echo "Hello, world!"
   tags:
     - executor
+uild-job:
+  stage: build
+  script:
+    - echo "Hello, 1111!"
+  tags:
+    - executor
