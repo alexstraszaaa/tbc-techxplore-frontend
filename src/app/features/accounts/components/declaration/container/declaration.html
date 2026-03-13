@@ -16,7 +16,7 @@
     </div>
 
     <div class="btn-row">
-      <button class="btn btn-primary"><i class="pi pi-plus"></i> Start Declaration</button>
+      <button class="btn btn-primary" routerLink="../new-declaration"><i class="pi pi-plus"></i> Start Declaration</button>
       <button class="btn btn-outline">
         <i class="pi pi-bookmark"></i> View Saved Declarations
       </button>
@@ -24,7 +24,7 @@
   </div>
 
   <div class="quick-cards-row">
-    <div class="quick-card">
+    <div class="quick-card" routerLink="../declaration-history" style="cursor: pointer;">
       <div class="quick-card-header">
         <div class="quick-icon purple"><i class="pi pi-clock"></i></div>
         <i class="pi pi-arrow-right arrow-icon"></i>
@@ -33,7 +33,7 @@
       <p>View all declarations</p>
     </div>
 
-    <div class="quick-card">
+    <div class="quick-card" routerLink="../manage-templates" style="cursor: pointer;">
       <div class="quick-card-header">
         <div class="quick-icon teal"><i class="pi pi-copy"></i></div>
         <i class="pi pi-arrow-right arrow-icon"></i>

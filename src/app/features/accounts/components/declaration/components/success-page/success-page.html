@@ -1,0 +1,20 @@
+<div class="success-container">
+  <div class="success-icon-wrapper">
+    <div class="success-icon-circle">
+      <i class="pi pi-check"></i>
+    </div>
+  </div>
+
+  <h2 class="success-title">Declaration Submitted!</h2>
+  <p class="success-message">
+    Your declaration has been successfully submitted for processing.<br />
+    You will receive a confirmation once it has been reviewed.
+  </p>
+
+  <div class="success-actions">
+    <p-button
+      label="Back to Declarations"
+      (onClick)="finish.emit()"
+    />
+  </div>
+</div>

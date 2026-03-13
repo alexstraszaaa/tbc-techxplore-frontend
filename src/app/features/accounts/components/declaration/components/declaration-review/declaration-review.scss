@@ -1,0 +1,231 @@
+.review-container {
+  padding: 2rem 0;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+/* ── Summary Banner ─────────────────────────────── */
+.summary-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+  border-radius: 14px;
+  padding: 1.75rem 2rem;
+  margin-bottom: 2rem;
+  color: #fff;
+}
+
+.banner-left {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.banner-meta {
+  font-size: 0.7rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.7;
+  margin-top: 0.75rem;
+
+  &:first-child {
+    margin-top: 0;
+  }
+}
+
+.banner-period {
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.banner-amount {
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.banner-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  i {
+    font-size: 1.5rem;
+    color: #fff;
+  }
+}
+
+/* ── Declaration Details ────────────────────────── */
+.details-section {
+  margin-bottom: 1.5rem;
+}
+
+.details-title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.75rem;
+}
+
+.details-list {
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.detail-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.875rem 1.25rem;
+  border-bottom: 1px solid #f1f5f9;
+  background: #fff;
+
+  &.last {
+    border-bottom: none;
+  }
+
+  &:hover {
+    background: #f8fafc;
+  }
+}
+
+.detail-label {
+  font-size: 0.875rem;
+  color: #64748b;
+  font-weight: 400;
+}
+
+.detail-value {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #1e293b;
+  text-align: right;
+
+  &.amount {
+    font-variant-numeric: tabular-nums;
+  }
+
+  &.positive {
+    color: #16a34a;
+  }
+
+  &.negative {
+    color: #dc2626;
+  }
+}
+
+/* ── Save as Template ───────────────────────────── */
+.template-section {
+  margin-bottom: 2rem;
+}
+
+.template-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.875rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  cursor: pointer;
+  background: #fff;
+  transition: border-color 0.2s, background 0.2s;
+
+  &:hover {
+    border-color: #182cc0;
+    background: #eef0fb;
+  }
+}
+
+.template-checkbox {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: #182cc0;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.template-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.template-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.template-desc {
+  font-size: 0.8rem;
+  color: #64748b;
+}
+
+/* ── Actions ────────────────────────────────────── */
+.review-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.btn-back-edit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: none;
+  border: none;
+  color: #64748b;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: 8px;
+  transition: color 0.2s;
+
+  &:hover {
+    color: #1e293b;
+  }
+}
+
+::ng-deep .review-actions {
+  .p-button {
+    width: 100%;
+    justify-content: center;
+    border-radius: 10px;
+    padding: 0.875rem 1.5rem;
+    font-weight: 600;
+  }
+
+  .p-button.btn-submit {
+    background: #182cc0;
+    border-color: #182cc0;
+
+    &:hover {
+      background: #1425a8;
+      border-color: #1425a8;
+    }
+  }
+
+  .p-button.btn-draft {
+    color: #475569;
+    border-color: #cbd5e1;
+
+    &:hover {
+      background: #f8fafc;
+      border-color: #94a3b8;
+    }
+  }
+}

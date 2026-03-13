@@ -28,7 +28,7 @@ export class Accounts {
 
   public activeTab = computed(() => {
     const url = this.currentUrl();
-    if (url.includes('/declaration')) return 'declaration';
+    if (url.includes('/declaration') || url.includes('/manage-templates') || url.includes('/new-declaration')) return 'declaration';
     if (url.includes('/statements')) return 'statements';
     return 'transactions';
   });
