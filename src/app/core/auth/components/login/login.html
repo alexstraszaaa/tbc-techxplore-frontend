@@ -1,0 +1,108 @@
+<div class="login-container">
+  <div class="login-wrapper">
+    <!-- Header Section -->
+    <div class="login-header">
+      <div class="bank-logo">
+        <i class="pi pi-database text-4xl text-blue-600"></i>
+        <h1>concept</h1>
+      </div>
+      <h2>Welcome back</h2>
+      <p>Sign in to your account to continue</p>
+    </div>
+
+    <!-- Login Form -->
+    <div class="login-form-wrapper">
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+        <!-- Error Banner -->
+        <div *ngIf="errorMessage()" class="error-banner">
+          <i class="pi pi-exclamation-circle"></i>
+          {{ errorMessage() }}
+        </div>
+
+        <!-- Email Field -->
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <p-inputGroup [ngClass]="{ 'has-error': email?.invalid && email?.touched }">
+            <span pInputGroupAddon>
+              <i class="pi pi-envelope"></i>
+            </span>
+            <input
+              pInputText
+              id="email"
+              type="email"
+              formControlName="email"
+              placeholder="Enter your email"
+              [class.error]="email?.invalid && email?.touched"
+            />
+          </p-inputGroup>
+          <small class="error-text" *ngIf="email?.invalid && email?.touched">
+            <span *ngIf="email?.errors?.['required']">Email is required</span>
+            <span *ngIf="email?.errors?.['email']">Invalid email format</span>
+          </small>
+        </div>
+
+        <!-- Password Field -->
+        <div class="form-group">
+          <label for="password">Password</label>
+          <p-inputGroup [ngClass]="{ 'has-error': password?.invalid && password?.touched }">
+            <span pInputGroupAddon>
+              <i class="pi pi-lock"></i>
+            </span>
+            <p-password
+              id="password"
+              formControlName="password"
+              placeholder="Enter your password"
+              [toggleMask]="true"
+              [feedback]="false"
+              [class.error]="password?.invalid && password?.touched"
+            ></p-password>
+          </p-inputGroup>
+          <small class="error-text" *ngIf="password?.invalid && password?.touched">
+            <span *ngIf="password?.errors?.['required']">Password is required</span>
+            <span *ngIf="password?.errors?.['minlength']">Password must be at least 6 characters</span>
+          </small>
+        </div>
+
+        <!-- Submit Button -->
+        <button
+          type="submit"
+          pButton
+          label="Sign In"
+          class="login-button"
+          [loading]="isLoading()"
+          [disabled]="isButtonDisabled"
+          icon="pi pi-check"
+          iconPos="right"
+        ></button>
+
+        <!-- Remember Me & Forgot Password -->
+        <div class="login-footer">
+          <label class="remember-me">
+            <input type="checkbox" />
+            <span>Remember me</span>
+          </label>
+          <a href="#" class="forgot-link">Forgot password?</a>
+        </div>
+      </form>
+    </div>
+
+    <!-- Footer -->
+    <div class="login-bottom">
+      <p>Don't have an account? <a href="#">Sign up</a></p>
+    </div>
+  </div>
+
+  <!-- Illustration Section -->
+  <div class="login-illustration">
+    <div class="illustration-content">
+      <i class="pi pi-shield text-6xl text-blue-600 mb-4"></i>
+      <h3>Secure Login</h3>
+      <p>Your account is protected with enterprise-grade security and encryption.</p>
+      <ul class="security-features">
+        <li><i class="pi pi-check text-green-600"></i> End-to-end encryption</li>
+        <li><i class="pi pi-check text-green-600"></i> Two-factor authentication</li>
+        <li><i class="pi pi-check text-green-600"></i> Real-time monitoring</li>
+      </ul>
+    </div>
+  </div>
+</div>

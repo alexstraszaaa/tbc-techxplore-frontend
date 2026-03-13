@@ -6,7 +6,7 @@ import { RouterLink, RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-declaration',
-  imports: [CommonModule, RouterLink, ButtonModule, CardModule, RouterOutlet],
+  imports: [CommonModule, RouterLink, ButtonModule, CardModule],
   templateUrl: './declaration.html',
   styleUrl: './declaration.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

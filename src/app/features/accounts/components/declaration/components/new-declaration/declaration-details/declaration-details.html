@@ -1,0 +1,158 @@
+<div class="step-content">
+  <h2 class="form-title">Declaration Details</h2>
+  <p class="form-subtitle">Fill in the details below to create a new financial declaration</p>
+
+  <form [formGroup]="form" class="declaration-form">
+    <div class="form-grid">
+      <div class="form-field">
+        <label for="businessName" class="field-label">
+          Business Name <span class="required">*</span>
+        </label>
+        <input
+          pInputText
+          id="businessName"
+          formControlName="businessName"
+          placeholder="Enter business name"
+          [class.invalid]="isFieldInvalid('businessName')"
+        />
+        @if (isFieldInvalid('businessName')) {
+          <small class="error-message">{{ getErrorMessage('businessName') }}</small>
+        }
+      </div>
+
+      <div class="form-field">
+        <label for="taxId" class="field-label">
+          Tax Identification Number <span class="required">*</span>
+        </label>
+        <input
+          pInputText
+          id="taxId"
+          formControlName="taxId"
+          placeholder="Enter tax ID"
+          [class.invalid]="isFieldInvalid('taxId')"
+        />
+        @if (isFieldInvalid('taxId')) {
+          <small class="error-message">{{ getErrorMessage('taxId') }}</small>
+        }
+      </div>
+
+      <div class="form-field">
+        <label for="totalRevenue" class="field-label">
+          Total Revenue (GEL) <span class="required">*</span>
+        </label>
+        <p-inputNumber
+          inputId="totalRevenue"
+          formControlName="totalRevenue"
+          mode="currency"
+          currency="GEL"
+          locale="en-US"
+          placeholder="0.00"
+          [class.invalid]="isFieldInvalid('totalRevenue')"
+        />
+        @if (isFieldInvalid('totalRevenue')) {
+          <small class="error-message">{{ getErrorMessage('totalRevenue') }}</small>
+        }
+      </div>
+
+      <div class="form-field">
+        <label for="totalExpenses" class="field-label">
+          Total Expenses (GEL) <span class="required">*</span>
+        </label>
+        <p-inputNumber
+          inputId="totalExpenses"
+          formControlName="totalExpenses"
+          mode="currency"
+          currency="GEL"
+          locale="en-US"
+          placeholder="0.00"
+          [class.invalid]="isFieldInvalid('totalExpenses')"
+        />
+        @if (isFieldInvalid('totalExpenses')) {
+          <small class="error-message">{{ getErrorMessage('totalExpenses') }}</small>
+        }
+      </div>
+
+      <div class="form-field">
+        <label for="netProfit" class="field-label">
+          Net Profit (GEL) — Auto-calculated
+        </label>
+        <p-inputNumber
+          inputId="netProfit"
+          formControlName="netProfit"
+          mode="currency"
+          currency="GEL"
+          locale="en-US"
+          [disabled]="true"
+          class="calculated-field"
+        />
+      </div>
+
+      <div class="form-field">
+        <label for="vatCollected" class="field-label">
+          VAT Collected (GEL) <span class="required">*</span>
+        </label>
+        <p-inputNumber
+          inputId="vatCollected"
+          formControlName="vatCollected"
+          mode="currency"
+          currency="GEL"
+          locale="en-US"
+          placeholder="0.00"
+          [class.invalid]="isFieldInvalid('vatCollected')"
+        />
+        @if (isFieldInvalid('vatCollected')) {
+          <small class="error-message">{{ getErrorMessage('vatCollected') }}</small>
+        }
+      </div>
+
+      <div class="form-field">
+        <label for="vatPaid" class="field-label">
+          VAT Paid (GEL) <span class="required">*</span>
+        </label>
+        <p-inputNumber
+          inputId="vatPaid"
+          formControlName="vatPaid"
+          mode="currency"
+          currency="GEL"
+          locale="en-US"
+          placeholder="0.00"
+          [class.invalid]="isFieldInvalid('vatPaid')"
+        />
+        @if (isFieldInvalid('vatPaid')) {
+          <small class="error-message">{{ getErrorMessage('vatPaid') }}</small>
+        }
+      </div>
+
+      <div class="form-field">
+        <label for="declarationType" class="field-label">
+          Declaration Type <span class="required">*</span>
+        </label>
+        <p-select
+          inputId="declarationType"
+          formControlName="declarationType"
+          [options]="declarationTypes"
+          optionLabel="label"
+          optionValue="value"
+          placeholder="Select declaration type"
+          [class.invalid]="isFieldInvalid('declarationType')"
+        />
+        @if (isFieldInvalid('declarationType')) {
+          <small class="error-message">{{ getErrorMessage('declarationType') }}</small>
+        }
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <p-button
+        label="Back"
+        severity="secondary"
+        [outlined]="true"
+        (onClick)="onBack()"
+      />
+      <p-button
+        label="Submit Declaration"
+        (onClick)="onSubmit()"
+      />
+    </div>
+  </form>
+</div>
