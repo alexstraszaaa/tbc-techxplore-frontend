@@ -29,7 +29,6 @@ e2e_test:
     - git clone -b HackatonTests https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.com/tbc-techxplore-team14/test-automation.git
     - cd test-automation/qa-automation
     - until curl -s http://docker:80 > /dev/null; do echo "Waiting for frontend..."; sleep 2; done
-    - cd test-automation/qa-automation
     # ADD IT HERE (Replacing your old mvn test line)
     - mvn test -DbaseUrl=http://docker:80 -Dmaven.compiler.release=21 -Dmaven.compiler.source=21 -Dmaven.compiler.target=21
   
