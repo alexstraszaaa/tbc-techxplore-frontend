@@ -1,0 +1,86 @@
+stages:
+  - docker_build_push
+  - e2e_test
+  - docker_run
+  - deploy_prod
+  
+
+docker_build_push:
+  stage: docker_build_push
+  tags:
+    - exec
+
+  script:
+    - docker login -u "$DOCKER_USER" -p "$DOCKER_PASSWORD"
+    - docker build -t alexstraszaa/techxplore-team14-frontend .
+    - docker push alexstraszaa/techxplore-team14-frontend:latest
+  rules:
+    - if: $CI_COMMIT_BRANCH != "main" 
+
+e2e_test:
+  stage: e2e_test
+  image: markhobson/maven-chrome:jdk-21 
+  services:
+    - docker:24.0.5-dind
+  allow_failure: true
+  variables:
+    DOCKER_HOST: tcp://docker:2375
+    DOCKER_TLS_CERTDIR: ""
+    DOCKER_API_VERSION: "1.43"
+  script:
+    - apt-get update && apt-get install -y docker.io curl
+    - docker run -d --name my-web-app -p 80:80 alexstraszaa/techxplore-team14-frontend:latest
+    - git clone -b HackatonTests https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.com/tbc-techxplore-team14/test-automation.git
+    - cd test-automation/qa-automation
+    - until curl -s http://docker:80 > /dev/null; do echo "Waiting for frontend..."; sleep 2; done
+    - mvn test -DbaseUrl=http://docker:80 -Dheadless=true -Dmaven.compiler.release=21 -Dmaven.compiler.source=21 -Dmaven.compiler.target=21
+  rules:
+    - if: $CI_COMMIT_BRANCH != "main" 
+
+
+docker_run:
+  stage: docker_run
+  tags:
+    - exec
+  script:
+    - ssh -i /path/to/your/private_key -o StrictHostKeyChecking=no ubuntu@$REMOTE_HOST "
+        docker login -u '$DOCKER_USER' -p '$DOCKER_PASSWORD' &&
+        docker pull alexstraszaa/techxplore-team14-frontend:latest &&
+        docker stop techxplore-frontend || true &&
+        docker rm techxplore-frontend || true &&
+        docker run -d -p 80:80 --name techxplore-frontend alexstraszaa/techxplore-team14-frontend:latest
+      "
+  rules:
+    - if: $CI_COMMIT_BRANCH != "main" 
+
+prod_1a:
+  stage: deploy_prod
+  tags:
+    - exec
+  script:
+    - ssh -i /path/to/your/private_key -o StrictHostKeyChecking=no ubuntu@$FRONT_1A_IP "
+        docker login -u '$DOCKER_USER' -p '$DOCKER_PASSWORD' &&
+        docker pull alexstraszaa/techxplore-team14-frontend:latest &&
+        docker stop techxplore-frontend || true &&
+        docker rm techxplore-frontend || true &&
+        docker run -d -p 80:80 --name techxplore-frontend alexstraszaa/techxplore-team14-frontend:latest
+      "
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main" 
+      when: manual
+
+prod_1b:
+  stage: deploy_prod
+  tags:
+    - exec
+  script:
+    - ssh -i /path/to/your/private_key -o StrictHostKeyChecking=no ubuntu@$FRONT_1B_IP "
+        docker login -u '$DOCKER_USER' -p '$DOCKER_PASSWORD' &&
+        docker pull alexstraszaa/techxplore-team14-frontend:latest &&
+        docker stop techxplore-frontend || true &&
+        docker rm techxplore-frontend || true &&
+        docker run -d -p 80:80 --name techxplore-frontend alexstraszaa/techxplore-team14-frontend:latest
+      "
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"  
+      when: manual
