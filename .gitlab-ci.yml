@@ -27,8 +27,8 @@ e2e_test:
     - docker run -d --name my-web-app -p 80:80 alexstraszaa/techxplore-team14-frontend:latest
     
     # 2. Install Maven and Git inside this job (since we are using the 'docker' image)
-    - apk add --no-cache maven git
-    
+    - apk add --no-cache maven git curl
+
     # 3. Clone and wait
     - git clone https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.com/tbc-techxplore-team14/test-automation.git
     - cd test-automation
