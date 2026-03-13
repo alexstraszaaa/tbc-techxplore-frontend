@@ -1,13 +1,13 @@
-import { ChangeDetectionStrategy, Component, OnDestroy, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 import { DeclarationService, DeclarationCalculation } from '../../services/declaration.service';
 import { ButtonModule } from 'primeng/button';
 import { CardModule } from 'primeng/card';
 import { TagModule } from 'primeng/tag';
-import { LoaderComponent } from '../../../../../../shared/components/loader/loader';
 import { Subject, takeUntil } from 'rxjs';
 import { finalize } from 'rxjs/operators';
+import { LoaderComponent } from '../../../../../../shared/components/loader/loader';
 
 @Component({
   selector: 'app-pay-tax',
@@ -34,7 +34,8 @@ export class PayTax implements OnInit, OnDestroy {
   constructor(
     private route: ActivatedRoute,
     private router: Router,
-    private declarationService: DeclarationService
+    private declarationService: DeclarationService,
+    private cdr: ChangeDetectorRef
   ) {}
 
   ngOnInit(): void {
@@ -57,17 +58,18 @@ export class PayTax implements OnInit, OnDestroy {
       .calculateDeclaration(declarationId)
       .pipe(
         takeUntil(this.destroy$),
-        finalize(() => (this.isLoading = false))
+        finalize(() => {
+          this.isLoading = false;
+          this.cdr.markForCheck();
+        })
       )
       .subscribe({
         next: (calculation) => {
           this.calculation = calculation;
-          this.isLoading = false;
         },
         error: (error) => {
           console.error('Unable to load declaration calculation', error);
           this.errorMessage = 'Unable to load tax overview. Please try again later.';
-          this.isLoading = false;
         },
       });
   }
@@ -126,10 +128,13 @@ export class PayTax implements OnInit, OnDestroy {
     this.errorMessage = '';
 
     this.declarationService
-      .calculateDeclaration(this.calculation.id)
+      .payDeclaration(this.calculation.id)
       .pipe(
         takeUntil(this.destroy$),
-        finalize(() => (this.isPaying = false))
+        finalize(() => {
+          this.isPaying = false;
+          this.cdr.markForCheck();
+        })
       )
       .subscribe({
         next: () => {
@@ -143,7 +148,6 @@ export class PayTax implements OnInit, OnDestroy {
   }
 
   onAddScheduledPayment(): void {
-    // TODO: implement scheduled payment flow.
     alert('Scheduled payment flow is not implemented yet.');
   }
 }
