@@ -1,0 +1,153 @@
+.pay-tax-page {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  position: relative;
+}
+
+.top-cards {
+  display: grid;
+  position: relative;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+@media (max-width: 768px) {
+  .top-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.header-title h2 {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #111827;
+}
+
+.header-title p {
+  margin: 0.25rem 0 0;
+  color: #6b7280;
+  font-size: 0.9rem;
+  max-width: 520px;
+}
+
+.back-button {
+  padding: 0.5rem 0.75rem;
+  height: 40px;
+  align-self: flex-start;
+}
+
+
+
+.error-message p-card {
+  border: 1px solid #f87171;
+}
+
+.error-text {
+  color: #b91c1c;
+  font-weight: 600;
+}
+
+.details-card,
+.overview-card,
+.computation-card {
+  border-radius: 16px;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.06);
+  position: relative;
+  overflow: hidden;
+}
+
+.card-loader {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 16px;
+  z-index: 10;
+}
+
+:host ::ng-deep .card-loader .loader-overlay {
+  position: absolute !important;
+  inset: 0 !important;
+  background-color: rgba(255, 255, 255, 0.85) !important;
+  z-index: 11 !important;
+}
+
+.details-card .p-card-title,
+.overview-card .p-card-title,
+.computation-card .p-card-title {
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.row:last-child {
+  border-bottom: none;
+}
+
+.label {
+  color: #6b7280;
+  font-size: 0.85rem;
+}
+
+.value {
+  color: #111827;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.highlight {
+  background: rgba(254, 205, 211, 0.5);
+}
+
+.highlight .value {
+  color: #b91c1c;
+}
+
+.computation-table {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+@media (max-width: 768px) {
+  .top-cards .col-12 {
+    padding: 0;
+  }
+
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+

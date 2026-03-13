@@ -1,0 +1,152 @@
+<div class="pay-tax-page">
+  <div class="header">
+    <div class="header-title">
+      <h2>Tax Overview</h2>
+      <p>Review your declaration details and tax computation before submitting payment.</p>
+    </div>
+    <button
+      pButton
+      type="button"
+      label="Back"
+      icon="pi pi-arrow-left"
+      class="back-button p-button-text"
+      (click)="goBack()"
+    ></button>
+  </div>
+
+  <div *ngIf="errorMessage" class="error-message">
+    <p-card>
+      <div class="error-text">{{ errorMessage }}</div>
+    </p-card>
+  </div>
+
+  <div class="top-cards" [class.loading]="isLoading || isPaying">
+    <div class="card-loader" *ngIf="isLoading || isPaying">
+      <app-loader></app-loader>
+    </div>
+
+    <ng-container *ngIf="calculation">
+      <div>
+        <p-card class="details-card">
+          <ng-template pTemplate="title">Declaration Details</ng-template>
+
+          <div class="row">
+            <span class="label">Declaration ID</span>
+            <span class="value">{{ calculation?.id ?? '—' }}</span>
+          </div>
+
+          <div class="row">
+            <span class="label">Status</span>
+            <span class="value">
+              <p-tag
+                value="{{ getStatusLabel(calculation?.status) }}"
+                [severity]="getStatusSeverity(calculation?.status)"
+              ></p-tag>
+            </span>
+          </div>
+
+          <div class="row">
+            <span class="label">Company</span>
+            <span class="value">{{ calculation?.companyName ?? '—' }}</span>
+          </div>
+
+          <div class="row">
+            <span class="label">Period</span>
+            <span class="value">{{ calculation?.month ?? '—' }}/{{ calculation?.year ?? '—' }}</span>
+          </div>
+        </p-card>
+      </div>
+
+      <div>
+        <p-card class="overview-card">
+          <ng-template pTemplate="title">Tax Overview</ng-template>
+
+          <div class="row">
+            <span class="label">Taxable Base</span>
+            <span class="value">{{ formatAmount(calculation?.taxComputation?.totalTaxableBase) }} ₾</span>
+          </div>
+
+          <div class="row">
+            <span class="label">Tax Rate</span>
+            <span class="value">{{ formatRate(calculation?.taxComputation?.taxRate) }}</span>
+          </div>
+
+          <div class="row highlight">
+            <span class="label">Tax Due</span>
+            <span class="value highlight">{{ formatAmount(calculation?.taxComputation?.taxDue) }} ₾</span>
+          </div>
+
+          <div class="row">
+            <span class="label">Tax Refund</span>
+            <span class="value">{{ formatAmount(calculation?.taxComputation?.taxRefund) }} ₾</span>
+          </div>
+        </p-card>
+      </div>
+
+    <p-card class="computation-card">
+      <ng-template pTemplate="title">Tax Computation</ng-template>
+
+      <div class="computation-table">
+        <div class="row">
+          <span class="label">Total taxable base</span>
+          <span class="value">{{ formatAmount(calculation?.taxComputation?.totalTaxableBase) }} ₾</span>
+        </div>
+
+        <div class="row">
+          <span class="label">Net taxable amount</span>
+          <span class="value">{{ formatAmount(calculation?.taxComputation?.netTaxableAmount) }} ₾</span>
+        </div>
+
+        <div class="row">
+          <span class="label">Gross tax liability</span>
+          <span class="value">{{ formatAmount(calculation?.taxComputation?.grossTaxLiability) }} ₾</span>
+        </div>
+
+        <div class="row">
+          <span class="label">Total credits</span>
+          <span class="value">{{ formatAmount(calculation?.taxComputation?.totalCredits) }} ₾</span>
+        </div>
+
+        <div class="row">
+          <span class="label">Tax after credits</span>
+          <span class="value">{{ formatAmount(calculation?.taxComputation?.taxAfterCredits) }} ₾</span>
+        </div>
+
+        <div class="row">
+          <span class="label">Total tax reduction</span>
+          <span class="value">{{ formatAmount(calculation?.taxComputation?.totalTaxReduction) }} ₾</span>
+        </div>
+
+        <div class="row highlight">
+          <span class="label">Tax Due</span>
+          <span class="value highlight">{{ formatAmount(calculation?.taxComputation?.taxDue) }} ₾</span>
+        </div>
+
+        <div class="row">
+          <span class="label">Tax refund</span>
+          <span class="value">{{ formatAmount(calculation?.taxComputation?.taxRefund) }} ₾</span>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button
+          pButton
+          type="button"
+          label="Pay Tax"
+          class="p-button-primary"
+          (click)="onPayTax()"
+          [loading]="isPaying"
+          [disabled]="isPaying"
+        ></button>
+        <button
+          pButton
+          type="button"
+          label="Add Scheduled Payment"
+          class="p-button-secondary"
+          (click)="onAddScheduledPayment()"
+          [disabled]="isPaying"
+        ></button>
+      </div>
+    </p-card>
+  </ng-container>
+</div>

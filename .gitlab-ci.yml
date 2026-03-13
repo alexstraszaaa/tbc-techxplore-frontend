@@ -3,6 +3,7 @@ stages:
   - e2e_test
   - docker_run
   - deploy_prod
+  - security
   
 
 docker_build_push:
@@ -84,3 +85,29 @@ prod_1b:
   rules:
     - if: $CI_COMMIT_BRANCH == "main"  
       when: manual
+
+trivy_filesystem_scan:
+  stage: security
+  image: 
+    name: aquasec/trivy:latest
+    entrypoint: [""]
+  variables:
+    TRIVY_CACHE_DIR: ".trivycache/"
+  cache:
+    paths:
+      - .trivycache/
+  script:
+    # 1. Update the vulnerability database
+    - trivy image --download-db-only
+    
+    # 2. Scan the current directory for library vulnerabilities (Free Tier friendly)
+    # This prints a nice table directly in your GitLab CI Console
+    - trivy fs --severity HIGH,CRITICAL .
+    
+    # 3. Optional: Create an HTML report you can download from the job artifacts
+    - trivy fs --format template --template "@/contrib/html.tpl" --output report.html .
+  artifacts:
+    when: always
+    paths:
+      - report.html
+    expire_in: 1 week
