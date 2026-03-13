@@ -16,7 +16,7 @@ docker_build_push:
 
 e2e_test:
   stage: e2e_test
-  image: eclipse-temurin:25-jdk-alpine 
+  image: markhobson/maven-chrome:jdk-21 
   services:
     - docker:24.0.5-dind
   variables:
