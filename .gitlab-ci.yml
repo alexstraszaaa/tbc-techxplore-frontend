@@ -24,7 +24,7 @@ e2e_test:
     - exec
   before_script:
     
-    - git clone https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.com/your-org/mvn_tests.git
+    - git clone https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.com/tbc-techxplore-team14/test-automation
     
     - |
       echo "Waiting for frontend..."
