@@ -16,30 +16,26 @@ docker_build_push:
 
 e2e_test:
   stage: e2e_test
-  image: maven:3.9-eclipse-temurin-17
+  image: docker:24.0.5
   services:
-    - name: alexstraszaa/techxplore-team14-frontend:latest
-      alias: frontend-app
-  tags:
-    - exec
-  before_script:
-    
-    - git clone https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.com/tbc-techxplore-team14/test-automation
-    
-    - |
-      echo "Waiting for frontend..."
-      until curl -s http://frontend-app:80; do
-        sleep 2
-      done
+    - docker:24.0.5-dind
+  variables:
+    DOCKER_HOST: tcp://docker:2375
+    DOCKER_TLS_CERTDIR: ""
   script:
-    - cd qa-automation
-    - mvn test -DbaseUrl=http://frontend-app:80 -DsuiteXmlFile=testing.xml
-  artifacts:
-    when: always
-    paths:
-      - qa-automation/target/surefire-reports/
-    reports:
-      junit: qa-automation/target/surefire-reports/TEST-*.xml
+    # 1. Start the container manually
+    - docker run -d --name my-web-app -p 80:80 alexstraszaa/techxplore-team14-frontend:latest
+    
+    # 2. Install Maven and Git inside this job (since we are using the 'docker' image)
+    - apk add --no-cache maven git
+    
+    # 3. Clone and wait
+    - git clone https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.com/tbc-techxplore-team14/test-automation.git
+    - cd test-automation
+    
+    # 4. Use 'docker' as the hostname (In DinD, 'docker' is the host)
+    - until curl -s http://docker:80; do sleep 2; done
+    - mvn test -DbaseUrl=http://docker:80
   
 
 
