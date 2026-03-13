@@ -30,9 +30,9 @@ e2e_test:
     - apk add --no-cache maven git curl
 
     # 3. Clone and wait
-    - git clone https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.com/tbc-techxplore-team14/test-automation.git
+    - git clone -b HackatonTests https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.com/tbc-techxplore-team14/test-automation.git
     - cd test-automation
-    - ls -l
+    - cd qa-automation
     
     # 4. Use 'docker' as the hostname (In DinD, 'docker' is the host)
     - until curl -s http://docker:80; do sleep 2; done
