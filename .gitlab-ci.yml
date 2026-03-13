@@ -15,7 +15,7 @@ docker_build_push:
     - docker push alexstraszaa/techxplore-team14-frontend:latest
 
 e2e_test:
-  stage: e2e
+  stage: e2e_test
   image: maven:3.9-eclipse-temurin-17
   services:
     - name: alexstraszaa/techxplore-team14-frontend:latest
