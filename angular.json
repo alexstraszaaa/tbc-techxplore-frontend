@@ -65,7 +65,8 @@
               "buildTarget": "team14-frontend:build:production"
             },
             "development": {
-              "buildTarget": "team14-frontend:build:development"
+              "buildTarget": "team14-frontend:build:development",
+              "proxyConfig": "proxy.conf.json"
             }
           },
           "defaultConfiguration": "development"
