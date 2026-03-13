@@ -16,26 +16,25 @@ docker_build_push:
 
 e2e_test:
   stage: e2e_test
-  image: maven:3.9.6-eclipse-temurin-25-alpine
+  image: eclipse-temurin:25-jdk-alpine 
   services:
     - docker:24.0.5-dind
   variables:
     DOCKER_HOST: tcp://docker:2375
     DOCKER_TLS_CERTDIR: ""
   script:
-    # 1. Start the container manually
+    # This ensures we have the JDK 25 environment first
+    - apk add --no-cache maven docker-cli git curl
+    
+    # Start your frontend
     - docker run -d --name my-web-app -p 80:80 alexstraszaa/techxplore-team14-frontend:latest
     
-    # 2. Install Maven and Git inside this job (since we are using the 'docker' image)
-    - apk add --no-cache maven git curl
-
-    # 3. Clone and wait
-    - git clone -b HackatonTests https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.com/tbc-techxplore-team14/test-automation.git
-    - cd test-automation/qa-automation
-
+    - git clone -b HackatonTests https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.com/tbc-techxplore-team14/test-automation
     
-    # 4. Use 'docker' as the hostname (In DinD, 'docker' is the host)
     - until curl -s http://docker:80; do sleep 2; done
+    
+    # Verify version before running
+    - java -version
     - mvn test -DbaseUrl=http://docker:80
   
 
