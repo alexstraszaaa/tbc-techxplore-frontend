@@ -1,6 +1,6 @@
-<div class="loader-overlay">
+<div class="loader-overlay" [class.card-overlay]="!fullScreen">
   <div class="loader-content">
     <div class="spinner"></div>
-    <p>Loading...</p>
+    <p>{{ label }}</p>
   </div>
 </div>

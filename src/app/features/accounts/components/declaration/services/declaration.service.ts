@@ -149,4 +149,14 @@ export class DeclarationService {
       {}
     );
   }
+
+  payDeclaration(
+    declarationId: number = this.defaultDeclarationId,
+    companyId: number = this.defaultCompanyId
+  ): Observable<any> {
+    return this.http.post(
+      `${this.apiUrl}/api/companies/${companyId}/declarations/${declarationId}/pay`,
+      {}
+    );
+  }
 }
