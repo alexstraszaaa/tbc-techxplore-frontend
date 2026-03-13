@@ -16,7 +16,7 @@ docker_build_push:
 
 e2e_test:
   stage: e2e_test
-  image: docker:24.0.5
+  image: maven:3.9.6-eclipse-temurin-25-alpine
   services:
     - docker:24.0.5-dind
   variables:
@@ -31,8 +31,8 @@ e2e_test:
 
     # 3. Clone and wait
     - git clone -b HackatonTests https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.com/tbc-techxplore-team14/test-automation.git
-    - cd test-automation
-    - cd qa-automation
+    - cd test-automation/qa-automation
+
     
     # 4. Use 'docker' as the hostname (In DinD, 'docker' is the host)
     - until curl -s http://docker:80; do sleep 2; done
