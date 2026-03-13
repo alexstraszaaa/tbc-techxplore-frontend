@@ -22,6 +22,7 @@ e2e_test:
   variables:
     DOCKER_HOST: tcp://docker:2375
     DOCKER_TLS_CERTDIR: ""
+    DOCKER_API_VERSION: "1.43"
   script:
     # This ensures we have the JDK 25 environment first
     - apk add --no-cache maven docker-cli git curl
