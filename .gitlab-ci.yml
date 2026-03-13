@@ -26,7 +26,7 @@ e2e_test:
   script:
     - apt-get update && apt-get install -y docker.io curl
     - docker run -d --name my-web-app -p 80:80 alexstraszaa/techxplore-team14-frontend:latest
-    - git clone -b your-branch-name https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.com/tbc-techxplore-team14/test-automation.git
+    - git clone -b HackatonTests https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.com/tbc-techxplore-team14/test-automation.git
     - cd test-automation/qa-automation
     - until curl -s http://docker:80 > /dev/null; do echo "Waiting for frontend..."; sleep 2; done
     - cd test-automation/qa-automation
