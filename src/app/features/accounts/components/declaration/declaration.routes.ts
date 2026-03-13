@@ -3,7 +3,12 @@ import { Routes } from '@angular/router';
 export const declarationRoutes: Routes = [
   {
     path: 'declaration',
+    pathMatch: 'full',
     loadComponent: () => import('./container/declaration').then((c) => c.Declaration),
+  },
+  {
+    path: 'declaration/:declarationId/pay',
+    loadComponent: () => import('./components/pay-tax/pay-tax').then((c) => c.PayTax),
   },
   {
     path: 'new-declaration',

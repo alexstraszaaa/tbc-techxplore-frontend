@@ -1,0 +1,100 @@
+<div class="pay-tax">
+  <div class="header">
+    <button class="btn btn-text" (click)="goBack()">
+      <i class="pi pi-arrow-left"></i>
+      Back
+    </button>
+    <h2>Pay tax</h2>
+  </div>
+
+  <div class="controls">
+    <div class="input-group">
+      <label for="declarationId">Declaration ID</label>
+      <input
+        id="declarationId"
+        pInputText
+        type="number"
+        [value]="declarationId()"
+        (input)="declarationId.set($any($event.target).valueAsNumber)"
+      />
+    </div>
+
+    <button class="btn btn-primary" (click)="loadCalculation()" [disabled]="isLoading()">
+      <span *ngIf="!isLoading()">Get tax</span>
+      <span *ngIf="isLoading()">Loading…</span>
+    </button>
+  </div>
+
+  <div *ngIf="error()" class="error">
+    {{ error() }}
+  </div>
+
+  <div *ngIf="calculation() as calc" class="result">
+    <div class="overview">
+      <div class="card">
+        <h3>Declaration</h3>
+        <dl>
+          <dt>ID</dt>
+          <dd>{{ calc.id }}</dd>
+
+          <dt>Company</dt>
+          <dd>{{ calc.companyName }}</dd>
+
+          <dt>Period</dt>
+          <dd>{{ calc.month }} / {{ calc.year }}</dd>
+
+          <dt>Status</dt>
+          <dd>{{ calc.status }}</dd>
+        </dl>
+      </div>
+
+      <div class="card">
+        <h3>Tax overview</h3>
+        <dl>
+          <dt>Taxable base</dt>
+          <dd>{{ formatMoney(calc.taxComputation.totalTaxableBase) }}</dd>
+
+          <dt>Tax rate</dt>
+          <dd>{{ (calc.taxComputation.taxRate * 100) | number : '1.0-2' }}%</dd>
+
+          <dt>Tax due</dt>
+          <dd>{{ formatMoney(calc.taxComputation.taxDue) }}</dd>
+
+          <dt>Tax refund</dt>
+          <dd>{{ formatMoney(calc.taxComputation.taxRefund) }}</dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="breakdown">
+      <h3>Tax computation</h3>
+      <div class="card">
+        <dl>
+          <dt>Total taxable base</dt>
+          <dd>{{ formatMoney(calc.taxComputation.totalTaxableBase) }}</dd>
+
+          <dt>Net taxable amount</dt>
+          <dd>{{ formatMoney(calc.taxComputation.netTaxableAmount) }}</dd>
+
+          <dt>Gross tax liability</dt>
+          <dd>{{ formatMoney(calc.taxComputation.grossTaxLiability) }}</dd>
+
+          <dt>Total credits</dt>
+          <dd>{{ formatMoney(calc.taxComputation.totalCredits) }}</dd>
+
+          <dt>Tax after credits</dt>
+          <dd>{{ formatMoney(calc.taxComputation.taxAfterCredits) }}</dd>
+
+          <dt>Total tax reduction</dt>
+          <dd>{{ formatMoney(calc.taxComputation.totalTaxReduction) }}</dd>
+
+          <dt>Tax due</dt>
+          <dd>{{ formatMoney(calc.taxComputation.taxDue) }}</dd>
+
+          <dt>Tax refund</dt>
+          <dd>{{ formatMoney(calc.taxComputation.taxRefund) }}</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</div>
