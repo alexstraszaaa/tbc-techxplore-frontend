@@ -1,6 +1,8 @@
 stages:
   - docker_build_push
+  - e2e_test
   - docker_run
+  
 
 docker_build_push:
   stage: docker_build_push
@@ -11,6 +13,21 @@ docker_build_push:
     - docker login -u "$DOCKER_USER" -p "$DOCKER_PASSWORD"
     - docker build -t alexstraszaa/techxplore-team14-frontend .
     - docker push alexstraszaa/techxplore-team14-frontend:latest
+
+e2e_test:
+  stage: e2e
+  image: maven:3.9-eclipse-temurin-17
+  services:
+    - name: alexstraszaa/techxplore-team14-frontend:latest
+      alias: frontend-app
+  script:
+    - |
+      echo "Waiting for frontend-app..."
+      until curl -s http://frontend-app:80; do
+        sleep 2
+      done
+    - cd mvn_tests
+    - mvn test -DbaseUrl=http://frontend-app:80
 
 docker_run:
   stage: docker_run
