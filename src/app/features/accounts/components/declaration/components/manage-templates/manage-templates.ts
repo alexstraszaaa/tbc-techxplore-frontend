@@ -1,22 +1,9 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
 import { ButtonModule } from 'primeng/button';
 import { CardModule } from 'primeng/card';
-
-interface Template {
-  id: number;
-  name: string;
-  recurring: boolean;
-  active: boolean;
-  totalDeclarations?: number;
-}
-
-interface TemplateStat {
-  label: string;
-  value: number;
-  icon: string;
-  color: string;
-}
+import { Template, TemplateStat } from './models/templates.models';
 
 @Component({
   selector: 'app-manage-templates',
@@ -25,10 +12,11 @@ interface TemplateStat {
   styleUrl: './manage-templates.scss',
 })
 export class ManageTemplates {
+  constructor(private router: Router) {}
   stats: TemplateStat[] = [
     { label: 'Total Templates', value: 3, icon: 'pi pi-file', color: '#3b82f6' },
     { label: 'Active Templates', value: 2, icon: 'pi pi-check-circle', color: '#10b981' },
-    { label: 'Recurring', value: 2, icon: 'pi pi-refresh', color: '#f59e0b' },
+    { label: 'Paused Templates', value: 1, icon: 'pi pi-pause', color: '#f59e0b' },
   ];
 
   templates: Template[] = [
@@ -55,33 +43,33 @@ export class ManageTemplates {
     },
   ];
 
-  onBackToDashboard(): void {
-    console.log('Navigate to dashboard');
+  public onBackToDashboard(): void {
+    this.router.navigate(['/accounts/declaration']);
   }
 
-  onNewTemplate(): void {
+  public onNewTemplate(): void {
     console.log('Create new template');
   }
 
-  onUseTemplate(template: Template): void {
+  public onUseTemplate(template: Template): void {
     console.log('Use template:', template);
   }
 
-  onPauseTemplate(template: Template): void {
+  public onPauseTemplate(template: Template): void {
     console.log('Pause template:', template);
     template.active = false;
   }
 
-  onActivateTemplate(template: Template): void {
+  public onActivateTemplate(template: Template): void {
     console.log('Activate template:', template);
     template.active = true;
   }
 
-  onEditTemplate(template: Template): void {
+  public onEditTemplate(template: Template): void {
     console.log('Edit template:', template);
   }
 
-  onDeleteTemplate(template: Template): void {
+  public onDeleteTemplate(template: Template): void {
     console.log('Delete template:', template);
   }
 }

@@ -1,0 +1,87 @@
+<div class="review-container">
+
+  <!-- Summary Banner -->
+  <div class="summary-banner">
+    <div class="banner-left">
+      <span class="banner-meta">Declaration Period</span>
+      <span class="banner-period">{{ declarationPeriod }}</span>
+      <span class="banner-meta">Total Payable Amount</span>
+      <span class="banner-amount">{{ totalPayable | number:'1.2-2' }} GEL</span>
+    </div>
+    <div class="banner-icon">
+      <i class="pi pi-file-edit"></i>
+    </div>
+  </div>
+
+  <!-- Declaration Details -->
+  <div class="details-section">
+    <h3 class="details-title">Declaration Details</h3>
+
+    <div class="details-list">
+      <div class="detail-row">
+        <span class="detail-label">Business Name</span>
+        <span class="detail-value">{{ declarationData.businessName }}</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">Tax ID</span>
+        <span class="detail-value">{{ declarationData.taxId }}</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">Declaration Type</span>
+        <span class="detail-value">{{ declarationData.declarationType | titlecase }}</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">Total Revenue</span>
+        <span class="detail-value amount">{{ declarationData.totalRevenue | number:'1.2-2' }} GEL</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">Total Expenses</span>
+        <span class="detail-value amount">{{ declarationData.totalExpenses | number:'1.2-2' }} GEL</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">Net Profit</span>
+        <span class="detail-value amount" [class.positive]="declarationData.netProfit >= 0" [class.negative]="declarationData.netProfit < 0">
+          {{ declarationData.netProfit | number:'1.2-2' }} GEL
+        </span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">VAT Collected</span>
+        <span class="detail-value amount">{{ declarationData.vatCollected | number:'1.2-2' }} GEL</span>
+      </div>
+      <div class="detail-row last">
+        <span class="detail-label">VAT Paid</span>
+        <span class="detail-value amount">{{ declarationData.vatPaid | number:'1.2-2' }} GEL</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Save as Template -->
+  <div class="template-section">
+    <label class="template-label">
+      <input
+        type="checkbox"
+        class="template-checkbox"
+        [checked]="saveAsTemplate"
+        (change)="saveAsTemplate = !saveAsTemplate"
+      />
+      <div class="template-text">
+        <span class="template-title">Save as Template</span>
+        <span class="template-desc">Reuse this declaration structure for future submissions</span>
+      </div>
+    </label>
+  </div>
+
+  <!-- Actions -->
+  <div class="review-actions">
+    <p-button
+      label="Submit Declaration"
+      icon="pi pi-send"
+      styleClass="btn-submit"
+      (onClick)="submit.emit()"
+    />
+    <button class="btn-back-edit" (click)="back.emit()">
+      <i class="pi pi-arrow-left"></i> Back to Edit
+    </button>
+  </div>
+
+</div>

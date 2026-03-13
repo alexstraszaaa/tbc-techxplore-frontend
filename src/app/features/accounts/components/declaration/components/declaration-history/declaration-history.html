@@ -1,0 +1,218 @@
+<div class="history-container">
+
+  <!-- Header -->
+  <div class="history-header">
+    <div class="header-left">
+      <div class="header-icon">
+        <i class="pi pi-clock"></i>
+      </div>
+      <div>
+        <h2 class="header-title">Declaration History</h2>
+      </div>
+    </div>
+    <p-button
+      label="New Declaration"
+      icon="pi pi-plus"
+      (onClick)="onNewDeclaration()"
+      [size]="'large'"
+    />
+  </div>
+
+  <!-- Stat Cards -->
+  <div class="stat-cards-row">
+    @for (card of statCards; track card.label) {
+      <button
+        class="stat-card"
+        [class.active]="selectedStatus === card.value"
+        (click)="selectCard(card.value)"
+      >
+        <span class="stat-count" [class]="card.colorClass">{{ card.count }}</span>
+        <span class="stat-label">{{ card.label }}</span>
+      </button>
+    }
+  </div>
+
+  <!-- Filters -->
+  <div class="filters-row">
+    <p-iconfield class="search-field">
+      <p-inputicon styleClass="pi pi-search" />
+      <input
+        pInputText
+        type="text"
+        placeholder="Search by period or ID..."
+        [(ngModel)]="searchQuery"
+      />
+    </p-iconfield>
+
+    <p-select
+      [options]="statusOptions"
+      [(ngModel)]="selectedStatus"
+      optionLabel="label"
+      optionValue="value"
+      placeholder="All Statuses"
+      class="status-filter"
+    />
+  </div>
+
+  <!-- Table -->
+  <div class="table-wrapper">
+    <p-table
+      [value]="filteredDeclarations"
+      [paginator]="true"
+      [rows]="6"
+      [rowsPerPageOptions]="[6, 12, 24]"
+      [showCurrentPageReport]="true"
+      currentPageReportTemplate="{first}–{last} of {totalRecords} declarations"
+      styleClass="history-table"
+    >
+      <ng-template #header>
+        <tr>
+          <th>ID</th>
+          <th>Period</th>
+          <th>Type</th>
+          <th pSortableColumn="netProfit">Net Profit <p-sortIcon field="netProfit" /></th>
+          <th pSortableColumn="vatPayable">VAT Payable <p-sortIcon field="vatPayable" /></th>
+          <th>Status</th>
+          <th pSortableColumn="submittedAt">Submitted <p-sortIcon field="submittedAt" /></th>
+          <th>Actions</th>
+        </tr>
+      </ng-template>
+
+      <ng-template #body let-dec>
+        <tr>
+          <td class="cell-id">{{ dec.id }}</td>
+          <td class="cell-period">{{ dec.period }}</td>
+          <td>
+            <span class="type-badge type-{{ dec.type }}">{{ getTypeLabel(dec.type) }}</span>
+          </td>
+          <td class="cell-amount">
+            @if (dec.netProfit > 0) {
+              {{ dec.netProfit | number:'1.2-2' }} GEL
+            } @else {
+              <span class="cell-empty">—</span>
+            }
+          </td>
+          <td class="cell-amount">
+            @if (dec.vatPayable > 0) {
+              {{ dec.vatPayable | number:'1.2-2' }} GEL
+            } @else {
+              <span class="cell-empty">—</span>
+            }
+          </td>
+          <td>
+            <p-tag
+              [value]="dec.status | titlecase"
+              [severity]="getStatusSeverity(dec.status)"
+            />
+          </td>
+          <td class="cell-date">
+            @if (dec.submittedAt) {
+              {{ dec.submittedAt | date:'dd MMM yyyy' }}
+            } @else {
+              <span class="cell-empty">Not submitted</span>
+            }
+          </td>
+          <td>
+            <div class="action-btns">
+              <button class="action-btn" title="View PDF" (click)="viewDeclaration(dec)">
+                <i class="pi pi-eye"></i>
+              </button>
+              <button class="action-btn" title="Download PDF" [disabled]="dec.status === 'draft'" (click)="downloadDeclaration(dec)">
+                <i class="pi pi-download"></i>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+
+      <ng-template #empty>
+        <tr>
+          <td colspan="8">
+            <div class="empty-state">
+              <i class="pi pi-inbox empty-icon"></i>
+              <p>No declarations found</p>
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+
+  <!-- Declaration Preview Dialog -->
+  <p-dialog
+    [(visible)]="showDialog"
+    [modal]="true"
+    [draggable]="false"
+    [resizable]="false"
+    [styleClass]="isPrintMode ? 'declaration-dialog print-only-mode' : 'declaration-dialog'"
+  >
+    <ng-template #header>
+      <div class="dialog-header-content">
+        <div>
+          <h2 class="dialog-title">Declaration Preview</h2>
+          <p class="dialog-subtitle">{{ selectedDeclaration?.id }}</p>
+        </div>
+        @if (selectedDeclaration) {
+          <p-tag
+            [value]="selectedDeclaration.status | titlecase"
+            [severity]="getStatusSeverity(selectedDeclaration.status)"
+            styleClass="dialog-status-tag"
+          />
+        }
+      </div>
+    </ng-template>
+
+    @if (selectedDeclaration) {
+      <div class="dialog-body">
+        <!-- Info Cards -->
+        <div class="info-cards">
+          <div class="info-card">
+            <span class="info-label">Period</span>
+            <span class="info-value">{{ selectedDeclaration.period }}</span>
+          </div>
+          <div class="info-card">
+            <span class="info-label">Type</span>
+            <span class="info-value">{{ getTypeLabel(selectedDeclaration.type) }}</span>
+          </div>
+          <div class="info-card">
+            <span class="info-label">Submitted</span>
+            <span class="info-value">{{ getFormattedDate(selectedDeclaration.submittedAt) }}</span>
+          </div>
+        </div>
+
+        <!-- Financial Summary -->
+        <div class="financial-section">
+          <h3 class="section-heading">Financial Summary</h3>
+
+          <div class="amount-card">
+            <span class="amount-label">Total Revenue</span>
+            <span class="amount-value">{{ formatAmount(selectedDeclaration.totalRevenue) }} <span class="currency">GEL</span></span>
+          </div>
+
+          <div class="amount-card">
+            <span class="amount-label">Net Profit</span>
+            <span class="amount-value">{{ formatAmount(selectedDeclaration.netProfit) }} <span class="currency">GEL</span></span>
+          </div>
+
+          <div class="amount-card featured">
+            <span class="amount-label">VAT Payable</span>
+            <span class="amount-value">{{ formatAmount(selectedDeclaration.vatPayable) }} <span class="currency">GEL</span></span>
+          </div>
+        </div>
+      </div>
+
+      <ng-template #footer>
+        <div class="dialog-footer-content">
+          <span class="footer-text">Generated on {{ getFormattedDate(currentDate) }}</span>
+          <p-button
+            label="Print Declaration"
+            icon="pi pi-print"
+            (onClick)="printDeclaration()"
+            styleClass="print-button"
+          />
+        </div>
+      </ng-template>
+    }
+  </p-dialog>
+
+</div>

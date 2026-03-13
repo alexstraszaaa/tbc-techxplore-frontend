@@ -9,17 +9,17 @@ import { routes } from './app.routes';
 const MyPreset = definePreset(Aura, {
     semantic: {
         primary: {
-            50:  '#e0f7ff',
-            100: '#b3e9ff',
-            200: '#80daff',
-            300: '#4dcbff',
-            400: '#1abdff',
-            500: '#00adee',
-            600: '#009bd6',
-            700: '#0084b8',
-            800: '#006e99',
-            900: '#00587a',
-            950: '#00425c'
+            50:  '#eef0ff',
+            100: '#d6dbff',
+            200: '#b3bcff',
+            300: '#8f9cff',
+            400: '#5a6df5',
+            500: '#182cc0',
+            600: '#1426ab',
+            700: '#101f8c',
+            800: '#0c176e',
+            900: '#091050',
+            950: '#050a36'
         }
     }
 });

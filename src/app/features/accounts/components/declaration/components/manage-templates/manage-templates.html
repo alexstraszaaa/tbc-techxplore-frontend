@@ -4,7 +4,7 @@
     <button
       pButton
       type="button"
-      label="Back to Dashboard"
+      label="Back"
       icon="pi pi-arrow-left"
       class="p-button-text back-button"
       (click)="onBackToDashboard()"
@@ -15,14 +15,14 @@
   <div class="title-section">
     <div class="title-content">
       <h1>Template Management</h1>
-      <p class="subtitle">Manage your saved declaration templates and recurring declarations</p>
+      <p class="subtitle">Manage your saved declaration templates</p>
     </div>
     <button
       pButton
       type="button"
       label="New Template"
       icon="pi pi-plus"
-      class="p-button-success new-template-btn"
+      class="new-template-btn"
       (click)="onNewTemplate()"
     ></button>
   </div>
@@ -47,22 +47,12 @@
         <div class="template-info">
           <h3>{{ template.name }}</h3>
           <div class="template-badges">
-            <span class="badge recurring" *ngIf="template.recurring">
-              <i class="pi pi-refresh"></i> Recurring
-            </span>
             <span class="badge" [class.active]="template.active" [class.paused]="!template.active">
               {{ template.active ? 'Active' : 'Paused' }}
             </span>
           </div>
         </div>
         <div class="template-actions">
-          <button
-            pButton
-            type="button"
-            label="Use Template"
-            class="p-button-outlined p-button-sm"
-            (click)="onUseTemplate(template)"
-          ></button>
           <button
             *ngIf="template.active"
             pButton
