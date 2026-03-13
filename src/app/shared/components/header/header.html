@@ -1,0 +1,55 @@
+<header class="app-header">
+  <div class="header-container">
+    <!-- Logo -->
+    <div class="header-logo">
+      <i class="pi pi-database text-2xl text-blue-600"></i>
+      <span class="logo-text">concept</span>
+    </div>
+
+    <!-- Navigation Menu -->
+    <nav class="header-nav">
+      <a
+        *ngFor="let item of navItems()"
+        [routerLink]="item.routerLink"
+        class="nav-link"
+        routerLinkActive="active"
+      >
+        {{ item.label }}
+      </a>
+    </nav>
+
+    <!-- Right Section: User Profile & Icons -->
+    <div class="header-right">
+      <!-- Icons -->
+      <div class="header-icons">
+        <button class="icon-button" pButton type="button" [rounded]="true" icon="pi pi-bell" [text]="true"></button>
+        <button class="icon-button" pButton type="button" [rounded]="true" icon="pi pi-cog" [text]="true"></button>
+      </div>
+
+      <!-- User Profile -->
+      <div class="user-profile" (click)="toggleUserMenu()">
+        <p-avatar [label]="userInitials()" [style]="{'background-color': '#4F46E5', color: '#ffffff'}" shape="circle"></p-avatar>
+        <div class="user-info">
+          <span class="user-name">{{ userName() }}</span>
+          <i class="pi pi-chevron-down text-xs"></i>
+        </div>
+      </div>
+
+      <!-- User Menu Dropdown -->
+      <div *ngIf="showUserMenu()" class="user-menu-dropdown">
+        <a href="#" class="menu-item">
+          <i class="pi pi-user"></i>
+          <span>Profile</span>
+        </a>
+        <a href="#" class="menu-item">
+          <i class="pi pi-cog"></i>
+          <span>Settings</span>
+        </a>
+        <a href="#" class="menu-item logout">
+          <i class="pi pi-sign-out"></i>
+          <span>Logout</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,227 @@
+<div class="prefill-wrapper">
+  <h2 class="form-title">Bank Prefill</h2>
+  <p class="form-subtitle">We pulled declaration data from your bank connection.</p>
+
+  @if (isPrefilling) {
+    <div class="loading-box">Loading prefill data…</div>
+  } @else if (prefillError) {
+    <div class="error-box">{{ prefillError }}</div>
+    <div class="actions">
+      <p-button label="Back" severity="secondary" [outlined]="true" (onClick)="onBack()" />
+      <p-button label="Retry" (onClick)="onRetry()" />
+    </div>
+  } @else if (prefillData) {
+    <form class="summary-grid" [formGroup]="form">
+      <div class="summary-card">
+        <div class="summary-title">Profit Distribution</div>
+        <div class="summary-row">
+          <label>Total Distributed</label>
+          <p-inputNumber formControlName="totalDistributed" mode="decimal" locale="en-US" [minFractionDigits]="2" [maxFractionDigits]="2" />
+        </div>
+        <div class="summary-row">
+          <label>Total Dividend</label>
+          <p-inputNumber formControlName="totalDividend" mode="decimal" locale="en-US" [minFractionDigits]="2" [maxFractionDigits]="2" />
+        </div>
+        <div class="summary-row">
+          <label>Investment Co → Non-Resident</label>
+          <p-inputNumber formControlName="dividendFromInvestmentCompanyToNonResident" mode="decimal" locale="en-US" [minFractionDigits]="2" [maxFractionDigits]="2" />
+        </div>
+        <div class="summary-row">
+          <label>Permanent Establishment Withdrawal</label>
+          <p-inputNumber formControlName="permanentEstablishmentProfitWithdrawal" mode="decimal" locale="en-US" [minFractionDigits]="2" [maxFractionDigits]="2" />
+        </div>
+        <div class="summary-row">
+          <label>Transfer Pricing Total</label>
+          <p-inputNumber formControlName="transferPricingTotal" mode="decimal" locale="en-US" [minFractionDigits]="2" [maxFractionDigits]="2" />
+        </div>
+      </div>
+
+      <div class="summary-card">
+        <div class="summary-title">Non-Business Expenses</div>
+        <div class="summary-row">
+          <label>Undocumented</label>
+          <p-inputNumber formControlName="undocumentedExpense" mode="decimal" locale="en-US" [minFractionDigits]="2" [maxFractionDigits]="2" />
+        </div>
+        <div class="summary-row">
+          <label>Expense Without Business Purpose</label>
+          <p-inputNumber formControlName="expenseWithoutBusinessPurpose" mode="decimal" locale="en-US" [minFractionDigits]="2" [maxFractionDigits]="2" />
+        </div>
+        <div class="summary-row">
+          <label>Other Non-Business</label>
+          <p-inputNumber formControlName="otherNonBusinessExpense" mode="decimal" locale="en-US" [minFractionDigits]="2" [maxFractionDigits]="2" />
+        </div>
+        <div class="summary-row">
+          <label>Total</label>
+          <p-inputNumber formControlName="nonBusinessTotal" mode="decimal" locale="en-US" [minFractionDigits]="2" [maxFractionDigits]="2" />
+        </div>
+      </div>
+
+      <div class="summary-card">
+        <div class="summary-title">Payments To Exempt Parties</div>
+        <div class="summary-row">
+          <label>Advance Paid</label>
+          <p-inputNumber formControlName="advancePaidToExemptParty" mode="decimal" locale="en-US" [minFractionDigits]="2" [maxFractionDigits]="2" />
+        </div>
+        <div class="summary-row">
+          <label>Claim Transfer Loss</label>
+          <p-inputNumber formControlName="claimTransferLossToExemptParty" mode="decimal" locale="en-US" [minFractionDigits]="2" [maxFractionDigits]="2" />
+        </div>
+        <div class="summary-row">
+          <label>Debt Security Purchase</label>
+          <p-inputNumber formControlName="debtSecurityPurchaseFromExemptParty" mode="decimal" locale="en-US" [minFractionDigits]="2" [maxFractionDigits]="2" />
+        </div>
+        <div class="summary-row">
+          <label>Penalty Paid</label>
+          <p-inputNumber formControlName="penaltyPaidToExemptParty" mode="decimal" locale="en-US" [minFractionDigits]="2" [maxFractionDigits]="2" />
+        </div>
+        <div class="summary-row">
+          <label>Loan/Claim Acquisition</label>
+          <p-inputNumber formControlName="loanOrClaimAcquisitionFromExemptParty" mode="decimal" locale="en-US" [minFractionDigits]="2" [maxFractionDigits]="2" />
+        </div>
+        <div class="summary-row">
+          <label>Capital Contribution / Share Purchase</label>
+          <p-inputNumber formControlName="capitalContributionOrSharePurchaseInNonResident" mode="decimal" locale="en-US" [minFractionDigits]="2" [maxFractionDigits]="2" />
+        </div>
+        <div class="summary-row">
+          <label>Loan To Individual/Partner</label>
+          <p-inputNumber formControlName="loanToIndividualOrNonResidentPartner" mode="decimal" locale="en-US" [minFractionDigits]="2" [maxFractionDigits]="2" />
+        </div>
+        <div class="summary-row">
+          <label>Bank Loan To Qualifying Partner</label>
+          <p-inputNumber formControlName="bankLoanToQualifyingPartner" mode="decimal" locale="en-US" [minFractionDigits]="2" [maxFractionDigits]="2" />
+        </div>
+        <div class="summary-row">
+          <label>Total</label>
+          <p-inputNumber formControlName="paymentsToExemptPartiesTotal" mode="decimal" locale="en-US" [minFractionDigits]="2" [maxFractionDigits]="2" />
+        </div>
+      </div>
+
+      <div class="summary-card">
+        <div class="summary-title">Free Supply & Shortages</div>
+        <div class="summary-row">
+          <label>Inventory Shortage</label>
+          <p-inputNumber formControlName="inventoryShortage" mode="decimal" locale="en-US" [minFractionDigits]="2" [maxFractionDigits]="2" />
+        </div>
+        <div class="summary-row">
+          <label>Other Free Supply</label>
+          <p-inputNumber formControlName="otherFreeSupply" mode="decimal" locale="en-US" [minFractionDigits]="2" [maxFractionDigits]="2" />
+        </div>
+        <div class="summary-row">
+          <label>Total</label>
+          <p-inputNumber formControlName="freeSupplyTotal" mode="decimal" locale="en-US" [minFractionDigits]="2" [maxFractionDigits]="2" />
+        </div>
+      </div>
+
+      <div class="summary-card">
+        <div class="summary-title">Excess Representation</div>
+        <div class="summary-row">
+          <label>Actual Expense</label>
+          <p-inputNumber formControlName="actualRepresentationExpense" mode="decimal" locale="en-US" [minFractionDigits]="2" [maxFractionDigits]="2" />
+        </div>
+        <div class="summary-row">
+          <label>Annual Salary Fund</label>
+          <p-inputNumber formControlName="annualSalaryFund" mode="decimal" locale="en-US" [minFractionDigits]="2" [maxFractionDigits]="2" />
+        </div>
+        <div class="summary-row">
+          <label>Annual Revenue</label>
+          <p-inputNumber formControlName="annualRevenue" mode="decimal" locale="en-US" [minFractionDigits]="2" [maxFractionDigits]="2" />
+        </div>
+        <div class="summary-row">
+          <label>Allowed Limit</label>
+          <p-inputNumber formControlName="allowedLimit" mode="decimal" locale="en-US" [minFractionDigits]="2" [maxFractionDigits]="2" />
+        </div>
+        <div class="summary-row">
+          <label>Excess Amount</label>
+          <p-inputNumber formControlName="excessAmount" mode="decimal" locale="en-US" [minFractionDigits]="2" [maxFractionDigits]="2" />
+        </div>
+      </div>
+
+      <div class="summary-card">
+        <div class="summary-title">Loan & Capital Ledger</div>
+        <div class="summary-row">
+          <label>Loans Granted Closing</label>
+          <p-inputNumber formControlName="loansGrantedClosingBalance" mode="decimal" locale="en-US" [minFractionDigits]="2" [maxFractionDigits]="2" />
+        </div>
+        <div class="summary-row">
+          <label>Loans Received Closing</label>
+          <p-inputNumber formControlName="loansReceivedClosingBalance" mode="decimal" locale="en-US" [minFractionDigits]="2" [maxFractionDigits]="2" />
+        </div>
+        <div class="summary-row">
+          <label>Company Capital Closing</label>
+          <p-inputNumber formControlName="companyCapitalClosingBalance" mode="decimal" locale="en-US" [minFractionDigits]="2" [maxFractionDigits]="2" />
+        </div>
+        <div class="summary-row">
+          <label>Capital In Other Co Closing</label>
+          <p-inputNumber formControlName="capitalInOtherCompanyClosingBalance" mode="decimal" locale="en-US" [minFractionDigits]="2" [maxFractionDigits]="2" />
+        </div>
+      </div>
+
+      <div class="summary-card tax-computation-card">
+        <div class="summary-title">Tax Computation</div>
+        <div class="fields-grid">
+          <div class="summary-row">
+            <label>Total Taxable Base</label>
+            <p-inputNumber formControlName="totalTaxableBase" mode="decimal" locale="en-US" [minFractionDigits]="2" [maxFractionDigits]="2" />
+          </div>
+          <div class="summary-row">
+            <label>Exempt Distributions</label>
+            <p-inputNumber formControlName="exemptDistributions" mode="decimal" locale="en-US" [minFractionDigits]="2" [maxFractionDigits]="2" />
+          </div>
+          <div class="summary-row">
+            <label>Net Taxable Amount</label>
+            <p-inputNumber formControlName="netTaxableAmount" mode="decimal" locale="en-US" [minFractionDigits]="2" [maxFractionDigits]="2" />
+          </div>
+          <div class="summary-row">
+            <label>Tax Rate</label>
+            <p-inputNumber formControlName="taxRate" mode="decimal" locale="en-US" [minFractionDigits]="2" [maxFractionDigits]="4" />
+          </div>
+          <div class="summary-row">
+            <label>Gross Tax Liability</label>
+            <p-inputNumber formControlName="grossTaxLiability" mode="decimal" locale="en-US" [minFractionDigits]="2" [maxFractionDigits]="2" />
+          </div>
+          <div class="summary-row">
+            <label>Total Credits</label>
+            <p-inputNumber formControlName="totalCredits" mode="decimal" locale="en-US" [minFractionDigits]="2" [maxFractionDigits]="2" />
+          </div>
+          <div class="summary-row">
+            <label>Tax After Credits</label>
+            <p-inputNumber formControlName="taxAfterCredits" mode="decimal" locale="en-US" [minFractionDigits]="2" [maxFractionDigits]="2" />
+          </div>
+          <div class="summary-row">
+            <label>Recovered From Security/Claim Sale</label>
+            <p-inputNumber formControlName="recoveredFromSecurityOrClaimSale" mode="decimal" locale="en-US" [minFractionDigits]="2" [maxFractionDigits]="2" />
+          </div>
+          <div class="summary-row">
+            <label>Recovered From Loan/Advance Return</label>
+            <p-inputNumber formControlName="recoveredFromLoanOrAdvanceReturn" mode="decimal" locale="en-US" [minFractionDigits]="2" [maxFractionDigits]="2" />
+          </div>
+          <div class="summary-row">
+            <label>Recovered From Deposit Guarantee</label>
+            <p-inputNumber formControlName="recoveredFromDepositGuaranteeRelease" mode="decimal" locale="en-US" [minFractionDigits]="2" [maxFractionDigits]="2" />
+          </div>
+          <div class="summary-row">
+            <label>Recovered From Audit Correction</label>
+            <p-inputNumber formControlName="recoveredFromAuditCorrection" mode="decimal" locale="en-US" [minFractionDigits]="2" [maxFractionDigits]="2" />
+          </div>
+          <div class="summary-row">
+            <label>Total Tax Reduction</label>
+            <p-inputNumber formControlName="totalTaxReduction" mode="decimal" locale="en-US" [minFractionDigits]="2" [maxFractionDigits]="2" />
+          </div>
+          <div class="summary-row">
+            <label>Tax Due</label>
+            <p-inputNumber formControlName="taxDue" mode="decimal" locale="en-US" [minFractionDigits]="2" [maxFractionDigits]="2" />
+          </div>
+          <div class="summary-row">
+            <label>Tax Refund</label>
+            <p-inputNumber formControlName="taxRefund" mode="decimal" locale="en-US" [minFractionDigits]="2" [maxFractionDigits]="2" />
+          </div>
+        </div>
+      </div>
+    </form>
+
+    <div class="actions">
+      <p-button label="Back" severity="secondary" [outlined]="true" (onClick)="onBack()" />
+      <p-button label="Continue to Manual Inputs" (onClick)="onContinue()" />
+    </div>
+  }
+</div>

@@ -1,0 +1,62 @@
+<div class="step-content">
+  <h2 class="form-title">Choose Period</h2>
+  <p class="form-subtitle">Select the declaration month and year before filling the form</p>
+
+  @if (creationError) {
+    <div class="error-message">{{ creationError }}</div>
+  }
+
+  <form [formGroup]="form" class="declaration-form">
+    <div class="form-grid">
+      <div class="form-field">
+        <label for="month" class="field-label">
+          Month <span class="required">*</span>
+        </label>
+        <p-select
+          inputId="month"
+          formControlName="month"
+          [options]="monthOptions"
+          optionLabel="label"
+          optionValue="value"
+          placeholder="Select month"
+          [class.invalid]="isFieldInvalid('month')"
+        />
+        @if (isFieldInvalid('month')) {
+          <small class="error-message">Month is required</small>
+        }
+      </div>
+
+      <div class="form-field">
+        <label for="year" class="field-label">
+          Year <span class="required">*</span>
+        </label>
+        <p-select
+          inputId="year"
+          formControlName="year"
+          [options]="yearOptions"
+          optionLabel="label"
+          optionValue="value"
+          placeholder="Select year"
+          [class.invalid]="isFieldInvalid('year')"
+        />
+        @if (isFieldInvalid('year')) {
+          <small class="error-message">Year is required</small>
+        }
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <p-button
+        label="Back"
+        severity="secondary"
+        [outlined]="true"
+        (onClick)="onBack()"
+      />
+      <p-button
+        label="Continue to Details"
+        [loading]="isCreating"
+        (onClick)="onContinue()"
+      />
+    </div>
+  </form>
+</div>
