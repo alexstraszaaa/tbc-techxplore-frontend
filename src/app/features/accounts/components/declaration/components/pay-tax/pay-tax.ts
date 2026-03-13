@@ -1,25 +1,35 @@
-import { ChangeDetectionStrategy, Component, OnInit, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
+import { DeclarationService, DeclarationCalculation } from '../../services/declaration.service';
 import { ButtonModule } from 'primeng/button';
 import { CardModule } from 'primeng/card';
-import { InputTextModule } from 'primeng/inputtext';
+import { TagModule } from 'primeng/tag';
+import { LoaderComponent } from '../../../../../../shared/components/loader/loader';
+import { Subject, takeUntil } from 'rxjs';
 import { finalize } from 'rxjs/operators';
-import { DeclarationCalculation, DeclarationService } from '../../services/declaration.service';
 
 @Component({
   selector: 'app-pay-tax',
   standalone: true,
-  imports: [CommonModule, ButtonModule, CardModule, InputTextModule],
+  imports: [
+    CommonModule,
+    ButtonModule,
+    CardModule,
+    TagModule,
+    LoaderComponent,
+  ],
   templateUrl: './pay-tax.html',
   styleUrl: './pay-tax.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class PayTax implements OnInit {
-  declarationId = signal<number>(2);
-  isLoading = signal(false);
-  error = signal<string | null>(null);
-  calculation = signal<DeclarationCalculation | null>(null);
+export class PayTax implements OnInit, OnDestroy {
+  calculation: DeclarationCalculation | null = null;
+  isLoading = false;
+  isPaying = false;
+  errorMessage = '';
+
+  private destroy$ = new Subject<void>();
 
   constructor(
     private route: ActivatedRoute,
@@ -28,43 +38,112 @@ export class PayTax implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    const paramId = Number(this.route.snapshot.paramMap.get('declarationId'));
-    if (paramId) {
-      this.declarationId.set(paramId);
-    }
+    const declarationIdParam = this.route.snapshot.paramMap.get('declarationId');
+    const declarationId = declarationIdParam ? Number(declarationIdParam) : undefined;
 
-    this.loadCalculation();
+    this.loadCalculation(declarationId);
   }
 
-  loadCalculation(): void {
-    const id = this.declarationId();
-    if (!id || Number.isNaN(id)) {
-      this.error.set('Please enter a valid declaration id.');
-      return;
-    }
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
+  }
 
-    this.error.set(null);
-    this.calculation.set(null);
-    this.isLoading.set(true);
+  loadCalculation(declarationId?: number): void {
+    this.isLoading = true;
+    this.errorMessage = '';
 
     this.declarationService
-      .calculateDeclaration(this.declarationService.defaultDeclarationId)
-      .pipe(finalize(() => this.isLoading.set(false)))
+      .calculateDeclaration(declarationId)
+      .pipe(
+        takeUntil(this.destroy$),
+        finalize(() => (this.isLoading = false))
+      )
       .subscribe({
-        next: (value) => this.calculation.set(value),
-        error: () => this.error.set('Unable to fetch tax calculation. Please try again.'),
+        next: (calculation) => {
+          this.calculation = calculation;
+          this.isLoading = false;
+        },
+        error: (error) => {
+          console.error('Unable to load declaration calculation', error);
+          this.errorMessage = 'Unable to load tax overview. Please try again later.';
+          this.isLoading = false;
+        },
       });
   }
 
-  formatMoney(value: number | null | undefined): string {
+  formatAmount(value: number | null | undefined): string {
     if (value === null || value === undefined) {
-      return '-';
+      return '—';
     }
+    return value.toLocaleString('en-US', {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    });
+  }
 
-    return `${value.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ₾`;
+  formatRate(rate: number | null | undefined): string {
+    if (rate === null || rate === undefined) {
+      return '—';
+    }
+    return `${(rate * 100).toFixed(0)}%`;
+  }
+
+  getStatusLabel(status?: number): string {
+    const map: Record<number, string> = {
+      0: 'Pending',
+      1: 'Submitted',
+      2: 'Approved',
+      3: 'Rejected',
+    };
+    return status !== undefined && status !== null ? map[status] ?? `Status ${status}` : '—';
+  }
+
+  getStatusSeverity(status?: number): 'success' | 'warn' | 'danger' | 'secondary' {
+    const map: Record<number, 'success' | 'warn' | 'danger' | 'secondary'> = {
+      0: 'warn',
+      1: 'success',
+      2: 'success',
+      3: 'danger',
+    };
+    return status !== undefined && status !== null ? map[status] ?? 'secondary' : 'secondary';
   }
 
   goBack(): void {
     this.router.navigate(['/accounts/declaration']);
+  }
+
+  onPayTax(): void {
+    if (this.isPaying) {
+      return;
+    }
+
+    if (!this.calculation) {
+      return;
+    }
+
+    this.isPaying = true;
+    this.errorMessage = '';
+
+    this.declarationService
+      .calculateDeclaration(this.calculation.id)
+      .pipe(
+        takeUntil(this.destroy$),
+        finalize(() => (this.isPaying = false))
+      )
+      .subscribe({
+        next: () => {
+          this.router.navigate(['/accounts/declaration']);
+        },
+        error: (error) => {
+          console.error('Payment failed', error);
+          this.errorMessage = 'Payment failed. Please try again.';
+        },
+      });
+  }
+
+  onAddScheduledPayment(): void {
+    // TODO: implement scheduled payment flow.
+    alert('Scheduled payment flow is not implemented yet.');
   }
 }
