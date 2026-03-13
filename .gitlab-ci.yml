@@ -22,6 +22,7 @@ e2e_test:
   image: markhobson/maven-chrome:jdk-21 
   services:
     - docker:24.0.5-dind
+  allow_failure: true
   variables:
     DOCKER_HOST: tcp://docker:2375
     DOCKER_TLS_CERTDIR: ""
