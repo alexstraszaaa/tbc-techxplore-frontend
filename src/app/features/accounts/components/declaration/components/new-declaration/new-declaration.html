@@ -3,8 +3,9 @@
     <p-stepper [(value)]="activeStep" [linear]="false">
       <p-step-list>
         <p-step [value]="1">Select Period</p-step>
-        <p-step [value]="2">Declaration Details</p-step>
-        <p-step [value]="3">Confirmation</p-step>
+        <p-step [value]="2">Bank Prefill</p-step>
+        <p-step [value]="3">Manual Inputs</p-step>
+        <p-step [value]="4">Confirmation</p-step>
       </p-step-list>
 
       <p-step-panels>
@@ -27,17 +28,31 @@
         <!-- Step 2: Declaration Details -->
         <p-step-panel [value]="2">
           <ng-template #content>
+            <app-prefill-summary
+              [prefillData]="prefillData"
+              [isPrefilling]="isPrefilling"
+              [prefillError]="prefillError"
+              [form]="declarationForm"
+              (back)="onBack()"
+              (retry)="retryPrefill()"
+              (continue)="activeStep = 3"
+            />
+          </ng-template>
+        </p-step-panel>
+
+        <p-step-panel [value]="3">
+          <ng-template #content>
             <app-declaration-details
               [form]="declarationForm"
               [declarationTypes]="declarationTypes"
-              (back)="onBack()"
+              (back)="activeStep = 2"
               (submit)="onSubmit()"
             />
           </ng-template>
         </p-step-panel>
 
         <!-- Step 3: Confirmation -->
-        <p-step-panel [value]="3">
+        <p-step-panel [value]="4">
           <ng-template #content>
             <app-success-page (finish)="onFinish()" />
           </ng-template>

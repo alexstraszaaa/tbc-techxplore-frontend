@@ -11,13 +11,25 @@ export interface CreateDeclarationRequest {
 @Injectable({ providedIn: 'root' })
 export class DeclarationService {
   private readonly apiUrl = environment.apiUrl;
+  readonly defaultCompanyId = 1;
+  readonly defaultDeclarationId = 2;
 
   constructor(private http: HttpClient) {}
 
-  createDeclaration(payload: CreateDeclarationRequest, companyId = 1): Observable<any> {
+  createDeclaration(payload: CreateDeclarationRequest, companyId: number = this.defaultCompanyId): Observable<any> {
     return this.http.post(
       `${this.apiUrl}/api/companies/${companyId}/declarations`,
       payload
+    );
+  }
+
+  prefillFromBank(
+    declarationId: number = this.defaultDeclarationId,
+    companyId: number = this.defaultCompanyId
+  ): Observable<any> {
+    return this.http.post(
+      `${this.apiUrl}/api/companies/${companyId}/declarations/${declarationId}/prefill-from-bank`,
+      {}
     );
   }
 }

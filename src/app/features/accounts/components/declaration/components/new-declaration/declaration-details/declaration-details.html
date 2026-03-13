@@ -1,9 +1,9 @@
 <div class="step-content">
-  <h2 class="form-title">Declaration Details</h2>
-  <p class="form-subtitle">Fill in the details below to create a new financial declaration</p>
+  <!-- <h2 class="form-title">Manual Inputs</h2>
+  <p class="form-subtitle">Fill the missing items the bank could not provide.</p> -->
 
   <form [formGroup]="form" class="declaration-form">
-    <div class="form-grid">
+    <!-- <div class="form-grid">
       <div class="form-field">
         <label for="businessName" class="field-label">
           Business Name <span class="required">*</span>
@@ -139,6 +139,98 @@
         @if (isFieldInvalid('declarationType')) {
           <small class="error-message">{{ getErrorMessage('declarationType') }}</small>
         }
+      </div>
+    </div> -->
+
+    <div class="form-grid manual-grid">
+      <div class="form-field">
+        <label for="inventoryShortage" class="field-label">
+          Inventory Shortage (₾)
+        </label>
+        <p-inputNumber
+          inputId="inventoryShortage"
+          formControlName="inventoryShortage"
+          mode="decimal"
+          locale="en-US"
+          [minFractionDigits]="2"
+          [maxFractionDigits]="2"
+        />
+        <small class="helper">Only if inventory loss happened.</small>
+      </div>
+
+      <div class="form-field">
+        <label for="expenseWithoutBusinessPurpose" class="field-label">
+          Expense Without Business Purpose (₾)
+        </label>
+        <p-inputNumber
+          inputId="expenseWithoutBusinessPurpose"
+          formControlName="expenseWithoutBusinessPurpose"
+          mode="decimal"
+          locale="en-US"
+          [minFractionDigits]="2"
+          [maxFractionDigits]="2"
+        />
+        <small class="helper">Only if such expenses exist.</small>
+      </div>
+
+      <div class="form-field">
+        <label for="otherNonBusinessExpense" class="field-label">
+          Other Non-Business Expense (₾)
+        </label>
+        <p-inputNumber
+          inputId="otherNonBusinessExpense"
+          formControlName="otherNonBusinessExpense"
+          mode="decimal"
+          locale="en-US"
+          [minFractionDigits]="2"
+          [maxFractionDigits]="2"
+        />
+        <small class="helper">Only if such expenses exist.</small>
+      </div>
+
+      <div class="form-field">
+        <label for="exemptDistributions" class="field-label">
+          Exempt Distributions (₾)
+        </label>
+        <p-inputNumber
+          inputId="exemptDistributions"
+          formControlName="exemptDistributions"
+          mode="decimal"
+          locale="en-US"
+          [minFractionDigits]="2"
+          [maxFractionDigits]="2"
+        />
+        <small class="helper">Only if exempt profit is distributed.</small>
+      </div>
+
+      <div class="form-field">
+        <label for="creditFromForeignTax" class="field-label">
+          Credit From Foreign Tax (₾)
+        </label>
+        <p-inputNumber
+          inputId="creditFromForeignTax"
+          formControlName="creditFromForeignTax"
+          mode="decimal"
+          locale="en-US"
+          [minFractionDigits]="2"
+          [maxFractionDigits]="2"
+        />
+        <small class="helper">Only if tax was paid abroad.</small>
+      </div>
+
+      <div class="form-field">
+        <label for="creditFromArticle309" class="field-label">
+          Credit From Article 309 (₾)
+        </label>
+        <p-inputNumber
+          inputId="creditFromArticle309"
+          formControlName="creditFromArticle309"
+          mode="decimal"
+          locale="en-US"
+          [minFractionDigits]="2"
+          [maxFractionDigits]="2"
+        />
+        <small class="helper">Only if pre-2017 credits exist.</small>
       </div>
     </div>
 

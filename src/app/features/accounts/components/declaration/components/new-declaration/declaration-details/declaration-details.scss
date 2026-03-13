@@ -2,6 +2,11 @@
   padding: 2rem 0;
 }
 
+.helper {
+  color: #64748b;
+  font-size: 0.75rem;
+}
+
 .declaration-form {
   .form-grid {
     display: grid;
@@ -87,5 +92,10 @@
         width: 100%;
       }
     }
+  }
+
+  .manual-grid {
+    border-top: 1px solid #e2e8f0;
+    padding-top: 1.5rem;
   }
 }
