@@ -1,4 +1,4 @@
 export const environment = {
   production: false,
-  apiUrl: 'http://lb-euc1-techxplore-965502894.eu-central-1.elb.amazonaws.com:8080'
+  apiUrl: 'https://d3d1cnagakc0bg.cloudfront.net'
 };

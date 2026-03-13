@@ -1,6 +1,6 @@
 {
   "/api/*": {
-    "target": "http://lb-euc1-techxplore-965502894.eu-central-1.elb.amazonaws.com:8080",
+    "target": "https://d3d1cnagakc0bg.cloudfront.net",
     "secure": false,
     "changeOrigin": true,
     "logLevel": "debug"
