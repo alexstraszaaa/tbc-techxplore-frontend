@@ -36,7 +36,7 @@ e2e_test:
     
     # Verify version before running
     - java -version
-    - mvn test -DbaseUrl=http://docker:80
+    -  mvn -f test-automation/qa-automation/pom.xml test -DbaseUrl=http://docker:80
   
 
 
