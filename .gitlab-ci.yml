@@ -14,6 +14,35 @@ docker_build_push:
     - docker build -t alexstraszaa/techxplore-team14-frontend .
     - docker push alexstraszaa/techxplore-team14-frontend:latest
 
+e2e_test:
+  stage: e2e
+  image: maven:3.9-eclipse-temurin-17
+  services:
+    - name: alexstraszaa/techxplore-team14-frontend:latest
+      alias: frontend-app
+  tags:
+    - exec
+  before_script:
+    
+    - git clone https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.com/your-org/mvn_tests.git
+    
+    - |
+      echo "Waiting for frontend..."
+      until curl -s http://frontend-app:80; do
+        sleep 2
+      done
+  script:
+    - cd qa-automation
+    - mvn test -DbaseUrl=http://frontend-app:80 -DsuiteXmlFile=testing.xml
+  artifacts:
+    when: always
+    paths:
+      - mvn_tests/target/surefire-reports/
+    reports:
+      junit: mvn_tests/target/surefire-reports/TEST-*.xml
+  
+
+
 docker_run:
   stage: docker_run
   tags:
