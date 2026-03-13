@@ -37,9 +37,9 @@ e2e_test:
   artifacts:
     when: always
     paths:
-      - mvn_tests/target/surefire-reports/
+      - qa-automation/target/surefire-reports/
     reports:
-      junit: mvn_tests/target/surefire-reports/TEST-*.xml
+      junit: qa-automation/target/surefire-reports/TEST-*.xml
   
 
 
