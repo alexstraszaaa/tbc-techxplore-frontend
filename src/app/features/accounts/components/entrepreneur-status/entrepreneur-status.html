@@ -1,0 +1,57 @@
+<div class="entrepreneur-status-page">
+  <div class="page-header">
+    <div>
+      <h2>Entrepreneur Status</h2>
+      <p>Activate or deactivate your entrepreneur status from this page.</p>
+    </div>
+
+    <button
+      pButton
+      type="button"
+      label="Back"
+      icon="pi pi-arrow-left"
+      class="p-button-text"
+      (click)="goBack()"
+    ></button>
+  </div>
+
+  <p-card>
+    <ng-template pTemplate="title">Current Status</ng-template>
+
+    <div class="status-row">
+      <span class="label">Status</span>
+      <p-tag
+        [value]="isActive() ? 'Active' : 'Inactive'"
+        [severity]="isActive() ? 'secondary' : 'danger'"
+        [styleClass]="isActive() ? 'active-status-badge' : ''"
+      ></p-tag>
+    </div>
+
+    <div class="status-row" *ngIf="updatedAt() as updatedDate">
+      <span class="label">Last updated</span>
+      <span class="value">{{ updatedDate | date: 'medium' }}</span>
+    </div>
+
+    <div class="actions">
+      <button
+        pButton
+        type="button"
+        label="Activate"
+        class="activate-button"
+        [disabled]="isActive()"
+        (click)="activateStatus()"
+      ></button>
+
+      <button
+        pButton
+        type="button"
+        label="Deactivate"
+        class="p-button-danger"
+        [disabled]="!isActive()"
+        (click)="deactivateStatus()"
+      ></button>
+    </div>
+
+    <p class="status-message" *ngIf="statusMessage()">{{ statusMessage() }}</p>
+  </p-card>
+</div>

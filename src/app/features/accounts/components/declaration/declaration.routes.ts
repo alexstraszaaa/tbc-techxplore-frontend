@@ -19,6 +19,11 @@ export const declarationRoutes: Routes = [
     loadComponent: () => import('./components/manage-templates/manage-templates').then((c) => c.ManageTemplates),
   },
   {
+    path: 'entrepreneur-status',
+    loadComponent: () =>
+      import('../entrepreneur-status/entrepreneur-status').then((c) => c.EntrepreneurStatus),
+  },
+  {
     path: 'declaration-history',
     loadComponent: () => import('./components/declaration-history/declaration-history').then((c) => c.DeclarationHistory),
   }
