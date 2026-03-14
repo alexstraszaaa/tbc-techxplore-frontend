@@ -1,4 +1,17 @@
 <div class="pay-tax-page">
+  @if (showSuccess) {
+    <p-card class="success-card">
+      <h2>{{ successTitle }}</h2>
+      <p>{{ successMessage }}</p>
+      <button
+        pButton
+        type="button"
+        label="Back to Declarations"
+        class="p-button-primary"
+        (click)="onSuccessFinish()"
+      ></button>
+    </p-card>
+  } @else {
   <div class="header">
     <div class="header-title">
       <h2>Tax Overview</h2>
@@ -152,5 +165,7 @@
         ></button>
       </div>
     </p-card>
+  }
+  </div>
   }
 </div>
