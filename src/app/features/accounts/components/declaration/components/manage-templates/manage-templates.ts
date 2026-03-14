@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { ButtonModule } from 'primeng/button';
@@ -10,9 +10,15 @@ import { Template, TemplateStat } from './models/templates.models';
   imports: [CommonModule, ButtonModule, CardModule],
   templateUrl: './manage-templates.html',
   styleUrl: './manage-templates.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ManageTemplates {
-  constructor(private router: Router) {}
+  private deletingTemplateIds = new Set<number>();
+
+  constructor(
+    private router: Router,
+    private cdr: ChangeDetectorRef,
+  ) {}
   stats: TemplateStat[] = [
     { label: 'Total Templates', value: 3, icon: 'pi pi-file', color: '#3b82f6' },
     { label: 'Active Templates', value: 2, icon: 'pi pi-check-circle', color: '#10b981' },
@@ -48,7 +54,7 @@ export class ManageTemplates {
   }
 
   public onNewTemplate(): void {
-    console.log('Create new template');
+    this.router.navigate(['/accounts/new-declaration']);
   }
 
   public onUseTemplate(template: Template): void {
@@ -58,11 +64,13 @@ export class ManageTemplates {
   public onPauseTemplate(template: Template): void {
     console.log('Pause template:', template);
     template.active = false;
+    this.updateStats();
   }
 
   public onActivateTemplate(template: Template): void {
     console.log('Activate template:', template);
     template.active = true;
+    this.updateStats();
   }
 
   public onEditTemplate(template: Template): void {
@@ -70,6 +78,42 @@ export class ManageTemplates {
   }
 
   public onDeleteTemplate(template: Template): void {
-    console.log('Delete template:', template);
+    if (this.deletingTemplateIds.has(template.id)) {
+      return;
+    }
+
+    console.log('Delete template (mock):', template);
+    this.deletingTemplateIds.add(template.id);
+
+    // Mock backend delay, then remove only from local state.
+    setTimeout(() => {
+      this.templates = this.templates.filter((item) => item.id !== template.id);
+      this.deletingTemplateIds.delete(template.id);
+      this.updateStats();
+      this.cdr.markForCheck();
+    }, 500);
+  }
+
+  public isDeletingTemplate(templateId: number): boolean {
+    return this.deletingTemplateIds.has(templateId);
+  }
+
+  private updateStats(): void {
+    const totalTemplates = this.templates.length;
+    const activeTemplates = this.templates.filter((template) => template.active).length;
+    const pausedTemplates = totalTemplates - activeTemplates;
+
+    this.stats = this.stats.map((stat) => {
+      if (stat.label === 'Total Templates') {
+        return { ...stat, value: totalTemplates };
+      }
+      if (stat.label === 'Active Templates') {
+        return { ...stat, value: activeTemplates };
+      }
+      if (stat.label === 'Paused Templates') {
+        return { ...stat, value: pausedTemplates };
+      }
+      return stat;
+    });
   }
 }

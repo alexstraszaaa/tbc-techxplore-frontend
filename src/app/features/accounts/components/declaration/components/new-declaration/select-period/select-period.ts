@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { SelectModule } from 'primeng/select';
@@ -10,6 +10,7 @@ import { ButtonModule } from 'primeng/button';
   imports: [CommonModule, ReactiveFormsModule, SelectModule, ButtonModule],
   templateUrl: './select-period.html',
   styleUrl: './select-period.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SelectPeriodComponent {
   @Input({ required: true }) form!: FormGroup;
