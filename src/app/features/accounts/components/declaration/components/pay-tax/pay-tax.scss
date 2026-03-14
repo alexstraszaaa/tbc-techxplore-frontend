@@ -6,6 +6,13 @@
   position: relative;
 }
 
+.paying-loader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+}
+
 .top-cards {
   display: grid;
   position: relative;
