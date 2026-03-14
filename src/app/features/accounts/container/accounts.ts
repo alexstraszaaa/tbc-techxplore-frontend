@@ -16,7 +16,7 @@ import { TabsModule } from 'primeng/tabs';
 export class Accounts {
   private router = inject(Router);
 
-  public availableBalance = signal('303');
+  public availableBalance = signal('20');
 
   private currentUrl = toSignal(
     this.router.events.pipe(

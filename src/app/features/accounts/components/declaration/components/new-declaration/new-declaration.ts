@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -26,9 +26,10 @@ import { PrefillSummaryComponent } from './prefill-summary/prefill-summary';
     SelectPeriodComponent,
     DeclarationDetailsComponent,
     PrefillSummaryComponent
-],
+  ],
   templateUrl: './new-declaration.html',
   styleUrl: './new-declaration.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class NewDeclaration implements OnInit {
   declarationForm!: FormGroup;

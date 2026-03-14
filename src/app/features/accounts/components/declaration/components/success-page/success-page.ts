@@ -1,4 +1,4 @@
-import { Component, Output, EventEmitter, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Output, EventEmitter, Input } from '@angular/core';
 import { ButtonModule } from 'primeng/button';
 
 @Component({
@@ -6,6 +6,7 @@ import { ButtonModule } from 'primeng/button';
   imports: [ButtonModule],
   templateUrl: './success-page.html',
   styleUrl: './success-page.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SuccessPage {
   @Input() title = 'Declaration Submitted!';

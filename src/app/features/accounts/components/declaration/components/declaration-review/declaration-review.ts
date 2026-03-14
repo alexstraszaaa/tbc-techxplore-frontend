@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Input, Output, EventEmitter } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ButtonModule } from 'primeng/button';
 
@@ -18,6 +18,7 @@ export interface DeclarationFormData {
   imports: [CommonModule, ButtonModule],
   templateUrl: './declaration-review.html',
   styleUrl: './declaration-review.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DeclarationReview {
   @Input() declarationData!: DeclarationFormData;

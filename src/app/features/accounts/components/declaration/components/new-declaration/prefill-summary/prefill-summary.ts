@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { InputNumberModule } from 'primeng/inputnumber';
@@ -10,6 +10,7 @@ import { ButtonModule } from 'primeng/button';
   imports: [CommonModule, ReactiveFormsModule, InputNumberModule, ButtonModule],
   templateUrl: './prefill-summary.html',
   styleUrl: './prefill-summary.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PrefillSummaryComponent {
   @Input() prefillData: any = null;

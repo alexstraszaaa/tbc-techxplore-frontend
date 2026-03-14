@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { InputTextModule } from 'primeng/inputtext';
@@ -12,6 +12,7 @@ import { ButtonModule } from 'primeng/button';
   imports: [CommonModule, ReactiveFormsModule, InputTextModule, InputNumberModule, SelectModule, ButtonModule],
   templateUrl: './declaration-details.html',
   styleUrl: './declaration-details.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DeclarationDetailsComponent {
   @Input({ required: true }) form!: FormGroup;
