@@ -1,5 +1,9 @@
 <div class="pay-tax-page">
-  @if (showSuccess) {
+  @if (isPaying) {
+    <div class="paying-loader">
+      <app-loader [fullScreen]="false"></app-loader>
+    </div>
+  } @else if (showSuccess) {
     <app-success-page
       [title]="successTitle"
       [message]="successMessage"

@@ -28,6 +28,7 @@ import { LoaderComponent } from '../../../../../../shared/components/loader/load
 export class PayTax implements OnInit, OnDestroy {
   calculation: DeclarationCalculation | null = null;
   isLoading = false;
+  isPaying = false;
   errorMessage = '';
   showSuccess = false;
   successTitle = '';
@@ -148,8 +149,14 @@ export class PayTax implements OnInit, OnDestroy {
   private showSuccessState(title: string, message: string): void {
     this.successTitle = title;
     this.successMessage = message;
-    this.showSuccess = true;
+    this.isPaying = true;
     window.scrollTo({ top: 0, behavior: 'smooth' });
     this.cdr.markForCheck();
+
+    setTimeout(() => {
+      this.isPaying = false;
+      this.showSuccess = true;
+      this.cdr.markForCheck();
+    }, 1000);
   }
 }
