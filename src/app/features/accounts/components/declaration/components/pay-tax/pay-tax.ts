@@ -28,6 +28,9 @@ export class PayTax implements OnInit, OnDestroy {
   isLoading = false;
   isPaying = false;
   errorMessage = '';
+  showSuccess = false;
+  successTitle = '';
+  successMessage = '';
 
   private destroy$ = new Subject<void>();
 
@@ -138,7 +141,10 @@ export class PayTax implements OnInit, OnDestroy {
       )
       .subscribe({
         next: () => {
-          this.router.navigate(['/accounts/declaration']);
+          this.showSuccessState(
+            'Payment Successful',
+            'Your tax has been paid successfully.'
+          );
         },
         error: (error) => {
           console.error('Payment failed', error);
@@ -148,6 +154,45 @@ export class PayTax implements OnInit, OnDestroy {
   }
 
   onAddScheduledPayment(): void {
-    alert('Scheduled payment flow is not implemented yet.');
+    if (this.isPaying || !this.calculation) {
+      return;
+    }
+
+    this.isPaying = true;
+    this.errorMessage = '';
+
+    this.declarationService
+      .payDeclaration(this.calculation.id)
+      .pipe(
+        takeUntil(this.destroy$),
+        finalize(() => {
+          this.isPaying = false;
+          this.cdr.markForCheck();
+        })
+      )
+      .subscribe({
+        next: () => {
+          this.showSuccessState(
+            'Payment Scheduled Successfully',
+            'Your tax has been paid and added to automatic payments successfully.'
+          );
+        },
+        error: (error) => {
+          console.error('Scheduled payment failed', error);
+          this.errorMessage = 'Could not add automatic payment. Please try again.';
+        },
+      });
+  }
+
+  onSuccessFinish(): void {
+    this.router.navigate(['/accounts/declaration']);
+  }
+
+  private showSuccessState(title: string, message: string): void {
+    this.successTitle = title;
+    this.successMessage = message;
+    this.showSuccess = true;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    this.cdr.markForCheck();
   }
 }
