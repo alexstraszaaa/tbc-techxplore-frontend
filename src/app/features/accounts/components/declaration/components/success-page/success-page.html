@@ -5,15 +5,12 @@
     </div>
   </div>
 
-  <h2 class="success-title">Declaration Submitted!</h2>
-  <p class="success-message">
-    Your declaration has been successfully submitted for processing.<br />
-    You will receive a confirmation once it has been reviewed.
-  </p>
+  <h2 class="success-title">{{ title }}</h2>
+  <p class="success-message">{{ message }}</p>
 
   <div class="success-actions">
     <p-button
-      label="Back to Declarations"
+      [label]="buttonLabel"
       (onClick)="finish.emit()"
     />
   </div>

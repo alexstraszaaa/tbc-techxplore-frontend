@@ -1,4 +1,12 @@
 <div class="pay-tax-page">
+  @if (showSuccess) {
+    <app-success-page
+      [title]="successTitle"
+      [message]="successMessage"
+      [buttonLabel]="'Back to Declarations'"
+      (finish)="onSuccessFinish()"
+    ></app-success-page>
+  } @else {
   <div class="header">
     <div class="header-title">
       <h2>Tax Overview</h2>
@@ -22,8 +30,8 @@
     </div>
   }
 
-  <div class="top-cards" [class.loading]="isLoading || isPaying">
-    @if (isLoading || isPaying) {
+  <div class="top-cards" [class.loading]="isLoading">
+    @if (isLoading) {
       <div class="card-loader">
         <app-loader [fullScreen]="false"></app-loader>
       </div>
@@ -139,8 +147,6 @@
           label="Pay Tax"
           class="p-button-primary"
           (click)="onPayTax()"
-          [loading]="isPaying"
-          [disabled]="isPaying"
         ></button>
         <button
           pButton
@@ -148,9 +154,10 @@
           label="Add Scheduled Payment"
           class="p-button-secondary"
           (click)="onAddScheduledPayment()"
-          [disabled]="isPaying"
         ></button>
       </div>
     </p-card>
+  }
+  </div>
   }
 </div>

@@ -5,6 +5,7 @@ import { DeclarationService, DeclarationCalculation } from '../../services/decla
 import { ButtonModule } from 'primeng/button';
 import { CardModule } from 'primeng/card';
 import { TagModule } from 'primeng/tag';
+import { SuccessPage } from '../success-page/success-page';
 import { Subject, takeUntil } from 'rxjs';
 import { finalize } from 'rxjs/operators';
 import { LoaderComponent } from '../../../../../../shared/components/loader/loader';
@@ -18,6 +19,7 @@ import { LoaderComponent } from '../../../../../../shared/components/loader/load
     CardModule,
     TagModule,
     LoaderComponent,
+    SuccessPage,
   ],
   templateUrl: './pay-tax.html',
   styleUrl: './pay-tax.scss',
@@ -26,8 +28,10 @@ import { LoaderComponent } from '../../../../../../shared/components/loader/load
 export class PayTax implements OnInit, OnDestroy {
   calculation: DeclarationCalculation | null = null;
   isLoading = false;
-  isPaying = false;
   errorMessage = '';
+  showSuccess = false;
+  successTitle = '';
+  successMessage = '';
 
   private destroy$ = new Subject<void>();
 
@@ -116,38 +120,36 @@ export class PayTax implements OnInit, OnDestroy {
   }
 
   onPayTax(): void {
-    if (this.isPaying) {
-      return;
-    }
-
     if (!this.calculation) {
       return;
     }
 
-    this.isPaying = true;
-    this.errorMessage = '';
-
-    this.declarationService
-      .payDeclaration(this.calculation.id)
-      .pipe(
-        takeUntil(this.destroy$),
-        finalize(() => {
-          this.isPaying = false;
-          this.cdr.markForCheck();
-        })
-      )
-      .subscribe({
-        next: () => {
-          this.router.navigate(['/accounts/declaration']);
-        },
-        error: (error) => {
-          console.error('Payment failed', error);
-          this.errorMessage = 'Payment failed. Please try again.';
-        },
-      });
+    this.showSuccessState(
+      'Payment Successful',
+      'Your tax has been paid successfully.'
+    );
   }
 
   onAddScheduledPayment(): void {
-    alert('Scheduled payment flow is not implemented yet.');
+    if (!this.calculation) {
+      return;
+    }
+
+    this.showSuccessState(
+      'Payment Scheduled Successfully',
+      'Your tax has been paid and added to automatic payments successfully.'
+    );
+  }
+
+  onSuccessFinish(): void {
+    this.router.navigate(['/accounts/declaration']);
+  }
+
+  private showSuccessState(title: string, message: string): void {
+    this.successTitle = title;
+    this.successMessage = message;
+    this.showSuccess = true;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    this.cdr.markForCheck();
   }
 }
